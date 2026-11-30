@@ -37,6 +37,8 @@ Deb: `sail_6.5.0-26_all.deb` on `main` (built on `.78`).
 
 ## Open / next
 
-1. ATLAS: `dpkg -i sail_6.5.0-26_all.deb` when convenient (timer already masked; brings trunk RTT into package).
+Superseded for deploy by **6.5.0-27** — see [2026-11-25-tenant-column-statesave-handoff.md](./2026-11-25-tenant-column-statesave-handoff.md). Install **-27** (includes this certbot mask + trunk RTT + Tenant force-show).
+
+1. ~~ATLAS: dpkg **-26**~~ → use **-27** when convenient.
 2. LDAP Directory/tenant OU smoke on ATLAS (carried).
-3. Optional: upgrade `.135` to **-26**; API pull on lab; `sark_includes`; docs; deb prune; missing **-16/17** debs.
+3. Optional: upgrade `.135` to **-27**; API pull on lab; `sark_includes`; docs; deb prune; missing **-16/17** debs.
