@@ -25,8 +25,8 @@ Hypervisor: **`px1`** `192.168.1.244` (SSH `root@`). Default clone: tpl **100** 
 
 | Role | Host | Access |
 |------|------|--------|
-| **sail65 lab PBX** | `192.168.1.70` (`sail65-app-01`, VMID **300** on px1) | SSH `tech@192.168.1.70`. **Passwordless sudo**. sail **6.5.0-27** + sailhpe **6.5.0-1**. Baseline `baseline-ubuntu-2404-2026-11-30`. Vault: `ProxmoxDocs/lab/docs/vms/sail65/sail65-app-01.md`. |
-| **sail65 Pi (ARM64)** | `192.168.1.177` (`Raspi65`) | SSH `tech@192.168.1.177`. **Passwordless sudo**. sail **6.5.0-27** + sailhpe **6.5.0-1** arm64. DHCP `.177` — reserve MAC `dc:a6:32:f2:51:d2`. Vault: `ProxmoxDocs/lab/docs/hosts/raspi65.md`. |
+| **sail65 lab PBX** | `192.168.1.70` (`sail65-app-01`, VMID **300** on px1) | SSH `tech@192.168.1.70`. **Passwordless sudo**. sail **6.5.0-27** + sailhpe **6.5.0-1** ( **-2** built, not installed ). Baseline `baseline-ubuntu-2404-2026-11-30`. Vault: `ProxmoxDocs/lab/docs/vms/sail65/sail65-app-01.md`. |
+| **sail65 Pi (ARM64)** | `192.168.1.177` (`Raspi65`) | SSH `tech@192.168.1.177`. **Passwordless sudo**. sail **6.5.0-27** + sailhpe **6.5.0-1** arm64 ( **-2** built, not installed ). DHCP `.177` — reserve MAC `dc:a6:32:f2:51:d2`. Vault: `ProxmoxDocs/lab/docs/hosts/raspi65.md`. |
 | **Deb builder (ARM)** | `192.168.1.93` (`deb11-1`, Parallels) | SSH `tech@192.168.1.93`. `Architecture: all` sail debs: `cd ~/Git/sail65/sail-6 && debuild --no-lintian -us -uc -b`. Push git from Mac. Sync with `tar`/`scp` (no Mac `rsync`). |
 | **Deb / CAGI builder (amd64)** | `192.168.1.90` (`pbx3-cagi-build-01`, VMID **800** on px1) | SSH `tech@192.168.1.90`. Prefer for amd64 tooling; sail `.deb` is `all` so ARM builder also fine. |
 | ATLAS cloud EC2 (customer/prod soak) | `<atlas-fqdn>` (`<atlas-eip>`) | Key ATLAS key (see ProxmoxDocs); SSH as `ubuntu`. Package **-24** + hot-patches; install **-27** when convenient. **Not** a px1 lab role. |
@@ -42,7 +42,8 @@ Hypervisor: **`px1`** `192.168.1.244` (SSH `root@`). Default clone: tpl **100** 
 
 ## Latest handoff
 
-- [2026-12-03-session-end-handoff.md](./2026-12-03-session-end-handoff.md) — Session closed; lab floor **6.5.0-27** on `.70` + Raspi65 `.177`.
+- [2026-12-03-sailhpe-6502-and-session-close.md](./2026-12-03-sailhpe-6502-and-session-close.md) — sailhpe **6.5.0-2** rebuilt (peername + outboundClip); labs still on sailhpe **-1**; API Laravel DoS fixed.
+- [2026-12-03-session-end-handoff.md](./2026-12-03-session-end-handoff.md) — Earlier close same day; lab floor sail **6.5.0-27** on `.70` + Raspi65 `.177`.
 - [2026-11-30-raspi65-sail65-install-handoff.md](./2026-11-30-raspi65-sail65-install-handoff.md) — **Raspi65** `.177` arm64: sail **6.5.0-27**; noble-updates; LDAP seeded.
 - [2026-11-30-px1-sail65-app-01-handoff.md](./2026-11-30-px1-sail65-app-01-handoff.md) — First sail65 on Proxmox `px1`: clone **300** / `.70`, install **6.5.0-27**; ProxmoxDocs + workingdocs sync rule.
 - [2026-11-25-tenant-column-statesave-handoff.md](./2026-11-25-tenant-column-statesave-handoff.md) — **6.5.0-27** Tenant column / `bStateSave` (packaged on `main`).
@@ -61,6 +62,7 @@ Hypervisor: **`px1`** `192.168.1.244` (SSH `root@`). Default clone: tpl **100** 
 
 ## Open TODOs
 
+- Install sailhpe **6.5.0-2** on `.70` + `.177`; sync ProxmoxDocs host pages same session.
 - `sail65-app-01` (`.70`): slapd/Directory **done** (2026-11-30); optional browser Directory/tenant OU smoke.
 - ATLAS: `dpkg -i sail_6.5.0-27_all.deb` when convenient (team testing).
 - Optional: `/opt/sark65api_L12` on lab; `sark_includes`; docs; deb prune; missing **-16/17** debs.
