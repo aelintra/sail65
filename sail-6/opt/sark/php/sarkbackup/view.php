@@ -451,7 +451,11 @@ private function doRestore() {
 		if (file_exists($tempDname . '/etc/asterisk')) {
 			$this->helper->request_syscmd ("rm -rf /etc/asterisk/*");
 			$this->helper->request_syscmd ("cp -a  $tempDname/etc/asterisk/* /etc/asterisk");
-			$this->helper->request_syscmd ("chown asterisk:asterisk /etc/asterisk/*");
+			// Zip extract is often root:root 644; Commit runs as www-data in
+			// group asterisk and needs asterisk:asterisk + group-write.
+			$this->helper->request_syscmd ("chown -R asterisk:asterisk /etc/asterisk");
+			$this->helper->request_syscmd ("find /etc/asterisk -type f -exec chmod 664 {} +");
+			$this->helper->request_syscmd ("find /etc/asterisk -type d -exec chmod 755 {} +");
 			// Older backups (pre-PJSIP / stock Asterisk samples) wipe SAIL
 			// platform files (*.tmpl, sark_pjsip.conf, modules/http links).
 			// Reinstall those from /opt/sark/cache/asterisk-platform.
