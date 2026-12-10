@@ -418,6 +418,9 @@ fi
 chmod 775 /opt/sark/db
 chmod 664 /opt/sark/db/sark.db
 
+# 6.5.0-28: SND trunk endpoints auth= -> outbound_auth=
+/bin/bash /opt/sark/scripts/srkFixSndregTrunkAuth.sh || true
+
 # enable setlan
 echo running setlan to resolve IP addresses
 systemctl enable debsetlan.service

@@ -1,0 +1,43 @@
+# Session handoff — 2026-12-10 (BEACON trunk + STATICIPV4 bind, sail 6.5.0-28)
+
+Customer **BEACON** (arm64 Pi, sail **6.5.0-27**, sailhpe **6.5.0-1**) could not dial in or out on voip-unlimited trunk `<beacon-trunk>`. Fixed on the box; product fix built as **6.5.0-28** and soaked on Raspi65 `.177`. Customer SSH details: operator / ProxmoxDocs (not here). Login user is `BEACON` (passwordless sudo via `/etc/sudoers.d/90-<login>-nopasswd` — remove when done).
+
+## Root causes (customer)
+
+| Symptom | Cause | Fix |
+|---------|-------|-----|
+| Inbound to 401 → voicemail; ext→ext fails | Network panel **STATICIPV4** `.250` added as `/32` beside DHCP `.142`. Phones provisioned to `.250` (opt66), but PJSIP transports bound `0.0.0.0`, so Asterisk sourced INVITE/OPTIONS/NOTIFY from `.142`. Snom D735 "Filter packets from registrar" → **`403 Use Proxy`**. | Customer removed static IP; box now DHCP-only (reservation `.250`). Product fix below. |
+| Outbound fails in ~1 s | voip-unlimited **`403 Spoofed From-URI Detected`** — From was `"Ext401" <sip:401@192.168.x.x>`. | Added to trunk stub `/etc/asterisk/sark_pjsip_<beacon-trunk>_trunk.conf` (endpoint section): `from_user=<beacon-trunk>`, `from_domain=sip.voip-unlimited.net`. Verified calls connect. |
+
+Notes:
+- The generator builds trunks from the **stub file**, not `lineio.pjsipuser`.
+- Customer stub had CRLF (pre-28 edit box); `outbound_auth=` hand fix from 2026-12-09 still present, but the box's `sark_pjsip_trunk_sndreg.tmpl` is still the -27 `auth=` version until -28 is installed.
+- 409 line on the Snom at `.172` fails REGISTER auth (password mismatch) — customer to fix.
+- 401 voicemail was full (100); customer cleared it.
+
+## Product fix in 6.5.0-28 (`srkGenClass`)
+
+- `genPjsipTransport()` binds `transport-udp/tcp/tls` to **STATICIPV4** when it is a valid IPv4 **and** present on an interface (`ip -4 -o addr`); else `0.0.0.0`. WSS untouched (listener is `http.conf`). Done in the generator (regex on `bind=`), so installs with an older/LE-edited `sark_pjsip_transport.tmpl` are covered.
+- If the generated `bind=` lines differ from the previous transport file, Commit runs `core restart when convenient` instead of `reload` (transport binds are not reloadable).
+
+## Build / soak
+
+- Built `sail_6.5.0-28_all.deb` on **`.90`** (`~/build/sail65/`, tar of working tree) — ARM builder `.93` was not answering. sha256 `43fb43ef2072776e8545b84b2c784ab476e4d668fad4bca70756a9187a07e2b7`. `debuild` errors at `.changes` because tracked `debian/files` lists `-14 arm64` buildinfo; the `.deb` is fine.
+- **Raspi65 `.177`**: upgraded -27 → -28 (pre-upgrade tar `~/raspi65-lab-pre628-20261210.tgz`). Restored fresh customer backup `sarkbak.1796921410.zip` CLI-mirroring the Backup panel, with Asterisk stopped and customer trunk **`<beacon-trunk>` set `active=NO`** before regen — **never enable it on the Pi** (would steal the customer's registration/inbound).
+- STATICIPV4 test with Snom (filter on, 401) + 2 Yealinks ("Accept SIP Trust Server Only" — enabled by default, 402/403):
+  - Set `.72` via Network panel + Commit → binds `192.168.1.72` (udp/tcp/tls), wss `0.0.0.0`, Asterisk restarted. All phones registered to `.72`, qualify OK, calls 401↔402, 403→401, voicemail OK, no 403s.
+  - Commit with no bind change → reload only (binds kept).
+  - Cleared static IP + Commit → `.72` removed, binds back to `0.0.0.0`, Asterisk restarted; phones back on `.177`.
+
+## Found during restore (not fixed)
+
+1. **LDAP restore wipes `/var/lib/ldap` before `slapadd`.** Customer ldif suffix `dc=nodomain` vs Pi `dc=sark,dc=local` → slapadd fails → empty directory (Backup panel does the same). Should check suffix / slapadd to a temp dir first. Raspi65 directory is currently empty.
+2. Backup restore does not run `srkFixSndregTrunkAuth.sh`, so pre-28 trunk stubs with endpoint `auth=` come back unfixed.
+3. Tracked `sail-6/debian/files` is stale.
+4. `postinst` line ~562 `mysql: command not found` (since 2022; harmless without MySQL).
+
+## Next
+
+1. Deploy **6.5.0-28** to BEACON (customer approved after soak). Expect postinst `srkFixSndregTrunkAuth.sh` to leave the stub's `outbound_auth`/`from_*` alone; confirm `pjsip show endpoint <beacon-trunk>` still shows `from_user`/`from_domain` and calls in/out.
+2. Remove `/etc/sudoers.d/90-<login>-nopasswd` on BEACON when done; delete `sark.db.pre-fromuser-*` and `/tmp/sark_pjsip_<beacon-trunk>_trunk.conf.bak` there.
+3. Fix items 1–3 above.

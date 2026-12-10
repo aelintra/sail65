@@ -600,7 +600,8 @@ public function getPjsipTrunkInstance($key) {
  */
 public function setPjsipTrunkInstance($key,$data) {
 	
-	$targetFile = PJSIP . $key . '_' . PJSIP_TRUNK;	
+	$targetFile = PJSIP . $key . '_' . PJSIP_TRUNK;
+	$data = str_replace("\r", "", $data);
 	$fh = fopen($targetFile, 'w') or die("Could not open file $targetFile!");
 	fwrite($fh,$data) or die("Could not write to file $targetFile !");
 	fclose($fh);

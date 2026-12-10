@@ -347,6 +347,7 @@ private function saveSIPreg(&$tuple) {
 	$this->validator = new FormValidator();
 	$this->validator->addValidation("host","req","No host address");
 	$this->validator->addValidation("trunkname","req","No trunk name");
+	$this->validator->addValidation("trunkname","regexp=/^[0-9a-zA-Z_.\-]+$/","Trunk name is invalid - must be [0-9a-zA-Z_.-] (no spaces)");
 	$this->validator->addValidation("password","req","No password");
 	
 	$tuple['pkey'] = strip_tags($_POST['trunkname']);
@@ -384,6 +385,7 @@ private function saveSIPdynamic(&$tuple) {
 	$this->validator = new FormValidator();
 	$this->validator->addValidation("host","req","No host address");
 	$this->validator->addValidation("trunkname","req","No trunk name");
+	$this->validator->addValidation("trunkname","regexp=/^[0-9a-zA-Z_.\-]+$/","Trunk name is invalid - must be [0-9a-zA-Z_.-] (no spaces)");
 	$this->validator->addValidation("password","req","No password");
 	
 	$tuple['pkey'] = strip_tags($_POST['trunkname']);
@@ -419,6 +421,7 @@ private function saveSIPsimple(&$tuple) {
 	$this->validator = new FormValidator();
 	$this->validator->addValidation("host","req","No host address");
 	$this->validator->addValidation("trunkname","req","No trunk name");
+	$this->validator->addValidation("trunkname","regexp=/^[0-9a-zA-Z_.\-]+$/","Trunk name is invalid - must be [0-9a-zA-Z_.-] (no spaces)");
 	
 	$tuple['pkey'] = strip_tags($_POST['trunkname']);
 	
@@ -453,6 +456,7 @@ private function saveIAX(&$tuple) {
 	$this->validator = new FormValidator();
 	$this->validator->addValidation("host","req","No host address");
 	$this->validator->addValidation("trunkname","req","No trunk name");
+	$this->validator->addValidation("trunkname","regexp=/^[0-9a-zA-Z_.\-]+$/","Trunk name is invalid - must be [0-9a-zA-Z_.-] (no spaces)");
 
 	
 	$tuple['pkey'] = strip_tags($_POST['trunkname']);
@@ -486,6 +490,7 @@ private function saveSibling(&$tuple) {
 
 	$this->validator = new FormValidator();
 	$this->validator->addValidation("trunkname","req","No hostname");
+	$this->validator->addValidation("trunkname","regexp=/^[0-9a-zA-Z_.\-]+$/","Trunk name is invalid - must be [0-9a-zA-Z_.-] (no spaces)");
 	$this->validator->addValidation("host","req","No host address");
 	$tuple['pkey']  	= strip_tags($_POST['trunkname']);
 		

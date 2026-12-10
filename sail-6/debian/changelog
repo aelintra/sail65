@@ -1,3 +1,31 @@
+sail (6.5.0-28) UNRELEASED; urgency=medium
+
+  - PJSIP send-registration trunks: sark_pjsip_trunk_sndreg.tmpl endpoint
+    now uses outbound_auth= instead of auth=. auth= made Asterisk challenge
+    the provider's inbound requests (inbound calls rejected) and left
+    outbound INVITEs without credentials. Registration was unaffected.
+  - Upgrade migration srkFixSndregTrunkAuth.sh (postinst): rewrites the
+    endpoint auth= line in existing SND trunk stubs and the generated
+    sark_pjsip_ready_trunks.conf, strips CRs, reloads res_pjsip.
+    RCV (accept registration) trunks keep their inbound auth=.
+  - Trunks: new trunk names must match [0-9a-zA-Z_.-]. A space in the
+    name broke the unquoted cp of the PJSIP stub, so the trunk was
+    silently omitted from sark_pjsip_ready_trunks.conf.
+  - Trunks: strip CRs when saving the PJSIP edit box to the trunk stub.
+  - Commit after Asterisk restore: checkFileIsWriteable repairs
+    root-owned/644 files; genMoh chown/chmod sark_moh.conf; backup
+    restore chown/chmod /etc/asterisk (fixes "Could not open file
+    sark_moh.conf!").
+  - PJSIP transports: bind udp/tcp/tls to STATICIPV4 when it is set and
+    present on an interface (was always 0.0.0.0). With the wildcard bind
+    Asterisk sourced requests from the DHCP address while phones were
+    provisioned to the static IP, so phones filtering on their registrar
+    (e.g. Snom) rejected INVITE/OPTIONS/NOTIFY with 403 Use Proxy.
+    Commit restarts Asterisk "when convenient" if the bind changes
+    (transport binds are not reloadable).
+
+ -- KoKoSoft <admin@aelintra.com>  Thu, 10 Dec 2026 17:00:00 +0000
+
 sail (6.5.0-27) UNRELEASED; urgency=medium
 
   - Multi-tenant UI: when CLUSTER is ON, force DataTables Tenant

@@ -29,7 +29,7 @@ Hypervisor: **`px1`** `192.168.1.244` (SSH `root@`). Default clone: tpl **100** 
 | **sail66 lab mule** | `192.168.1.71` (`sail66-app-01`, VMID **301** on px1) | SSH `tech@`. sail floor **6.5.0-27** + `/opt/sail66api` `:44300` + SPA `/sark66/`. Parallel track — see `~/GiT/sail66-master/workingdocs/AGENT_HANDOFF.md`. Vault: `ProxmoxDocs/lab/docs/vms/sail66/sail66-app-01.md`. |
 | **Customer staging (CEDAR)** | `192.168.1.61` (`stage-CEDAR`, VMID **401**) | SSH `tech@`. sail **6.5.0-27**. **Lab pass** — preferred first migration candidate. Vault: `ProxmoxDocs/lab/docs/vms/stage/stage-CEDAR.md`. |
 | **Customer staging (DELTA)** | `192.168.1.60` (`stage-DELTA`, VMID **400**) | SSH `tech@`. sail **6.5.0-27**. Partial pass (LDAPBASE AWS-era). Vault: `ProxmoxDocs/lab/docs/vms/stage/stage-DELTA.md`. |
-| **sail65 Pi (ARM64)** | `192.168.1.177` (`Raspi65`) | SSH `tech@192.168.1.177`. **Passwordless sudo**. sail **6.5.0-27** + sailhpe **6.5.0-1** arm64 ( **-2** built, not installed ). DHCP `.177` — reserve MAC `dc:a6:32:f2:51:d2`. Vault: `ProxmoxDocs/lab/docs/hosts/raspi65.md`. |
+| **sail65 Pi (ARM64)** | `192.168.1.177` (`Raspi65`) | SSH `tech@192.168.1.177`. **Passwordless sudo**. sail **6.5.0-28** + sailhpe **6.5.0-1** arm64 ( **-2** built, not installed ). **Holds BEACON customer data** (2026-12-10) — trunk `<beacon-trunk>` **inactive, keep it so**. LDAP directory empty after failed restore. DHCP `.177` — reserve MAC `dc:a6:32:f2:51:d2`. Vault: `ProxmoxDocs/lab/docs/hosts/raspi65.md`. |
 | **Deb builder (ARM)** | `192.168.1.93` (`deb11-1`, Parallels) | SSH `tech@192.168.1.93`. `Architecture: all` sail debs: `cd ~/Git/sail65/sail-6 && debuild --no-lintian -us -uc -b`. Push git from Mac. Sync with `tar`/`scp` (no Mac `rsync`). |
 | **Deb / CAGI builder (amd64)** | `192.168.1.90` (`pbx3-cagi-build-01`, VMID **800** on px1) | SSH `tech@192.168.1.90`. Prefer for amd64 tooling; sail `.deb` is `all` so ARM builder also fine. |
 | ATLAS cloud EC2 (customer/prod soak) | `<atlas-fqdn>` (`<atlas-eip>`) | Key ATLAS key (see ProxmoxDocs); SSH as `ubuntu`. Package **-24** + hot-patches; install **-27** when convenient. **Not** a px1 lab role. |
@@ -45,6 +45,7 @@ Hypervisor: **`px1`** `192.168.1.244` (SSH `root@`). Default clone: tpl **100** 
 
 ## Latest handoff
 
+- [2026-12-10-beacon-bind-fromuser-handoff.md](./2026-12-10-beacon-bind-fromuser-handoff.md) — BEACON: STATICIPV4 vs PJSIP `0.0.0.0` bind (Snom `403 Use Proxy`) + voip-unlimited `from_user`; **6.5.0-28** built (bind fix) and soaked on Raspi65 with customer restore.
 - [2026-12-03-customer-staging-restore-handoff.md](./2026-12-03-customer-staging-restore-handoff.md) — px1 stage **CEDAR** (pass) + **DELTA** (partial); Commit/`sark_moh.conf` perms fix in tree (hot-patched; needs **-28** deb).
 - [2026-12-03-sailhpe-6502-and-session-close.md](./2026-12-03-sailhpe-6502-and-session-close.md) — sailhpe **6.5.0-2** rebuilt (peername + outboundClip); labs still on sailhpe **-1**; API Laravel DoS fixed.
 - [2026-12-03-session-end-handoff.md](./2026-12-03-session-end-handoff.md) — Earlier close same day; lab floor sail **6.5.0-27** on `.70` + Raspi65 `.177`.
@@ -67,6 +68,14 @@ Hypervisor: **`px1`** `192.168.1.244` (SSH `root@`). Default clone: tpl **100** 
 ## Open TODOs
 
 - Ship sail **6.5.0-28** with `sark_moh` / backup-restore asterisk perms fix; reinstall stage mules or keep hot-patch.
+- **6.5.0-28 (committed 2026-12-10):** SND trunk `outbound_auth=` + migration; trunk-name regexp; CR strip; Commit perms; **PJSIP bind to STATICIPV4** (+ restart when convenient on bind change). Installed + soaked on Raspi65 `.177`. **TODO:** deploy to `BEACON` (customer approved); install `.70` + stage mules.
+- **Backup restore LDAP:** wipes `/var/lib/ldap` before `slapadd`; suffix mismatch (`dc=nodomain` vs `dc=sark,dc=local`) leaves an empty directory. Check/convert suffix or slapadd to temp first.
+- **Backup restore** should run `srkFixSndregTrunkAuth.sh` (pre-28 trunk stubs keep endpoint `auth=`).
+- Tracked `sail-6/debian/files` is stale (`-14 arm64`) — breaks `debuild` `.changes` step; untrack.
+- ARM builder `.93` not answering 2026-12-10 (built -28 on `.90`).
+- **Ubuntu 24.04 without `noble-updates` → fail2ban dead since install (2026-12-09, `BEACON` Pi):** stock `fail2ban 1.0.2-3` crashes on Python 3.12 (`No module named 'asynchat'`); fixed in `1.0.2-3ubuntu0.1` (noble-updates). Box `ubuntu.sources` had only `noble` + `noble-security` (same gap as Raspi65 2026-11-30). Fixed on `BEACON` by adding `noble-updates noble-backports` + `apt-get install fail2ban`. **TODO:** check other customer Pi images / install docs; consider postinst or install script warning when `noble-updates` is missing or fail2ban is `1.0.2-3`.
+- **`srkFail2banMail.sh` enables mail on factory placeholders:** turns on `action_mw` when Globals `SUPEMAIL` is the default `admin@yourco.com` and ssmtp `mailhub=mail` (stock, unresolvable) → "sendmail: Cannot open mail:25" / "Script error" on every jail start and ban (bans still work via shorewall). **TODO:** treat `admin@yourco.com` (and other default SUPEMAIL) as unset; treat `mail` hub as unset unless it resolves. `BEACON` still on placeholders — configure SMTP + alert email or set `f2b-mail.pref` off.
+- **RINGALL self-loop (factory default):** `SYSOP=RINGALL` + speed `RINGALL.outcome=Operator` + tenant operator `System Operator` → RINGALL re-rings itself forever (tight CPU/log loop when no phones registered). RINGALL is hidden in callgroup UI. Workaround: set tenant Operator to a real ext/group (done on `BEACON`: `401`). **TODO:** sailhpe `RingGroup` guard (outcome resolving back to same group → busy/hangup) and/or change RINGALL default outcome + once-SQL for existing installs.
 - Continue customer migration soak: **CEDAR** first; then EMBER / others via `stage-*` or rollback to `pre-restore-sail-650-27`.
 - Install sailhpe **6.5.0-2** on `.70` + `.177`; sync ProxmoxDocs host pages same session.
 - `sail65-app-01` (`.70`): slapd/Directory **done** (2026-11-30); optional browser Directory/tenant OU smoke.
