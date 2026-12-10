@@ -36,8 +36,17 @@ Notes:
 3. Tracked `sail-6/debian/files` is stale.
 4. `postinst` line ~562 `mysql: command not found` (since 2022; harmless without MySQL).
 
+## Deployed to BEACON (2026-12-10 17:40 UTC)
+
+- Idle box; pre-upgrade backup `sarkbak.1796924368.zip`; `dpkg -i sail_6.5.0-28_all.deb` rc 0.
+- `srkFixSndregTrunkAuth.sh` rewrote the trunk stubs (CR strip only — `outbound_auth`, `from_user`, `from_domain` kept); box `sndreg` template now `outbound_auth=`. Live endpoint: `auth` empty, `outbound_auth`/`from_*` set; trunk registered; 401/402/407/408 Avail; binds `0.0.0.0` (no static IP); `sark_moh.conf` asterisk 664.
+- Benign install noise: `pjsip.conf` symlink exists; `sqlite_sequence` dump parse error; MySQL `CREATE USER asterisk` exists.
+- **Inbound** DDI → 401 verified (17:47). **Outbound not re-tested** — customer gone for the day (UK). Endpoint config is identical to the outbound-verified state from earlier today.
+- Removed `sark.db.pre-fromuser-*`.
+
 ## Next
 
-1. Deploy **6.5.0-28** to BEACON (customer approved after soak). Expect postinst `srkFixSndregTrunkAuth.sh` to leave the stub's `outbound_auth`/`from_*` alone; confirm `pjsip show endpoint <beacon-trunk>` still shows `from_user`/`from_domain` and calls in/out.
-2. Remove `/etc/sudoers.d/90-<login>-nopasswd` on BEACON when done; delete `sark.db.pre-fromuser-*` and `/tmp/sark_pjsip_<beacon-trunk>_trunk.conf.bak` there.
-3. Fix items 1–3 above.
+1. Customer: confirm an **outbound** call from 401 after -28.
+2. Remove `/etc/sudoers.d/90-<login>-nopasswd` on BEACON when access is no longer needed.
+3. 409 line on Snom `.172`: fix password on the phone.
+4. Fix restore items 1–3 above.

@@ -68,7 +68,7 @@ Hypervisor: **`px1`** `192.168.1.244` (SSH `root@`). Default clone: tpl **100** 
 ## Open TODOs
 
 - Ship sail **6.5.0-28** with `sark_moh` / backup-restore asterisk perms fix; reinstall stage mules or keep hot-patch.
-- **6.5.0-28 (committed 2026-12-10):** SND trunk `outbound_auth=` + migration; trunk-name regexp; CR strip; Commit perms; **PJSIP bind to STATICIPV4** (+ restart when convenient on bind change). Installed + soaked on Raspi65 `.177`. **TODO:** deploy to `BEACON` (customer approved); install `.70` + stage mules.
+- **6.5.0-28 (committed 2026-12-10):** SND trunk `outbound_auth=` + migration; trunk-name regexp; CR strip; Commit perms; **PJSIP bind to STATICIPV4** (+ restart when convenient on bind change). Installed + soaked on Raspi65 `.177`. **Deployed to customer `BEACON` 2026-12-10** (inbound verified; outbound re-test pending with customer). **TODO:** install `.70` + stage mules (+ ATLAS).
 - **Backup restore LDAP:** wipes `/var/lib/ldap` before `slapadd`; suffix mismatch (`dc=nodomain` vs `dc=sark,dc=local`) leaves an empty directory. Check/convert suffix or slapadd to temp first.
 - **Backup restore** should run `srkFixSndregTrunkAuth.sh` (pre-28 trunk stubs keep endpoint `auth=`).
 - **SND trunk From-URI:** some carriers (voip-unlimited) reject outbound with `403 Spoofed From-URI Detected` unless the endpoint has `from_user=<account>` + `from_domain=<host>`. No UI field — hand-edit the trunk stub today. Consider optional trunk fields or a commented hint in `sark_pjsip_trunk_sndreg.tmpl` (not a default). Same TODO logged for sail66 (item 8) and pbx3 (0w).
