@@ -413,6 +413,16 @@ if [ -d /etc/shorewall ]; then
 #    chown www-data:www-data /etc/shorewall/sark_blrules
 fi
 
+#The generator run by the reloader talks to srk-ua-helper, which prerm
+#stopped for the upgrade - bring it up and wait for it to listen first.
+#(Check with ss, not a probe connection: the helper dies of SIGPIPE if
+#the client hangs up before it writes its banner.)
+sv u srk-ua-helper >/dev/null 2>&1 || true
+for i in $(seq 1 15); do
+    ss -ltn 2>/dev/null | grep -q '127\.0\.0\.1:7601 ' && break
+    sleep 1
+done
+
 #Rebuild the SARK database
 /bin/sh /opt/sark/scripts/srkV4reloader.sh
 chmod 775 /opt/sark/db

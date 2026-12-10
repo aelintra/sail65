@@ -460,6 +460,8 @@ private function doRestore() {
 			// platform files (*.tmpl, sark_pjsip.conf, modules/http links).
 			// Reinstall those from /opt/sark/cache/asterisk-platform.
 			$this->helper->request_syscmd ("sh /opt/sark/scripts/srkEnsureAsteriskPlatform.sh");
+			// Pre-6.5.0-28 backups carry SND trunk stubs with endpoint auth=.
+			$this->helper->request_syscmd ("/bin/bash /opt/sark/scripts/srkFixSndregTrunkAuth.sh");
 			$this->log .= "<p>Asterisk files RESTORED</p>";
 			$this->log .= "<p>SAIL Asterisk platform files reapplied</p>";
 		}
@@ -506,12 +508,27 @@ private function doRestore() {
 	
 	if ( isset($_POST['resetldap'] ) && $_POST['resetldap'] == 'YES') {
 		if (file_exists($tempDname . '/tmp/sark.local.ldif')) {
+			// slapadd fails if the backup suffix is not served here (e.g. an
+			// Ubuntu-default dc=nodomain dump), so keep the current directory
+			// and put it back rather than leave slapd empty.
+			$ldif = $tempDname . "/tmp/sark.local.ldif";
 			$this->helper->request_syscmd ("/etc/init.d/slapd stop");
+			$this->helper->request_syscmd ("rm -rf /var/lib/ldap.prerestore && cp -a /var/lib/ldap /var/lib/ldap.prerestore");
 			$this->helper->request_syscmd ("rm -rf /var/lib/ldap/*");
-			$this->helper->request_syscmd ("slapadd -l " . $tempDname . "/tmp/sark.local.ldif");
-			$this->helper->request_syscmd ("chown openldap:openldap /var/lib/ldap/*");
+			$rc = $this->helper->request_syscmd ("slapadd -q -l $ldif >/dev/null 2>&1 && echo SLAPADD_OK || echo SLAPADD_FAIL");
+			if (preg_match('/SLAPADD_OK/', $rc)) {
+				$this->helper->request_syscmd ("chown openldap:openldap /var/lib/ldap/*");
+				$this->helper->request_syscmd ("rm -rf /var/lib/ldap.prerestore");
+				$this->log .= "<p>LDAP Directory RESTORED</p>";
+			}
+			else {
+				$this->helper->request_syscmd ("rm -rf /var/lib/ldap && mv /var/lib/ldap.prerestore /var/lib/ldap");
+				$suffix = trim((string) preg_replace('/^dn:\s*/', '', (string) strtok((string) file_get_contents($ldif), "\n")));
+				$this->helper->logit("LDAP restore failed for suffix $suffix - directory preserved", 3);
+				$this->log .= "<p>LDAP restore FAILED (backup suffix " . htmlspecialchars($suffix) . " is not served by this system)</p>";
+				$this->log .= "<p>LDAP Directory PRESERVED</p>";
+			}
 			$this->helper->request_syscmd ("/etc/init.d/slapd start");	
-			$this->log .= "<p>LDAP Directory RESTORED</p>";
 		}
 		else {
 			$this->log .= "<p>No LDAP Directory in backup set; request ignored </p>";

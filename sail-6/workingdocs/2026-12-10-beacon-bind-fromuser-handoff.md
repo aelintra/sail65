@@ -29,12 +29,22 @@ Notes:
   - Commit with no bind change → reload only (binds kept).
   - Cleared static IP + Commit → `.72` removed, binds back to `0.0.0.0`, Asterisk restarted; phones back on `.177`.
 
-## Found during restore (not fixed)
+## Found during restore — fixed in 6.5.0-29
 
-1. **LDAP restore wipes `/var/lib/ldap` before `slapadd`.** Customer ldif suffix `dc=nodomain` vs Pi `dc=sark,dc=local` → slapadd fails → empty directory (Backup panel does the same). Should check suffix / slapadd to a temp dir first. Raspi65 directory is currently empty.
-2. Backup restore does not run `srkFixSndregTrunkAuth.sh`, so pre-28 trunk stubs with endpoint `auth=` come back unfixed.
-3. Tracked `sail-6/debian/files` is stale.
-4. `postinst` line ~562 `mysql: command not found` (since 2022; harmless without MySQL).
+1. **LDAP restore wiped `/var/lib/ldap` before `slapadd`.** Customer ldif suffix `dc=nodomain` vs Pi `dc=sark,dc=local` → slapadd failed → empty directory. -29 copies `/var/lib/ldap` to `/var/lib/ldap.prerestore` first and puts it back if slapadd fails; the log says `LDAP restore FAILED (backup suffix …)` / `LDAP Directory PRESERVED`.
+2. Backup restore did not run `srkFixSndregTrunkAuth.sh`, so pre-28 trunk stubs with endpoint `auth=` came back unfixed. -29 runs it after the Asterisk files restore.
+3. Tracked `sail-6/debian/files` was stale (broke `debuild` at `.changes`). Now untracked + gitignored.
+4. **postinst helper race** (found installing -28 on `.70`): prerm stops `srk-ua-helper`; the reloader's generator hit `Connection to 127.0.0.1:7601 failed` and left `sark_pjsip_ready_*` stale. -29 postinst does `sv u srk-ua-helper` and waits (≤15 s, via `ss`) for `127.0.0.1:7601` to listen. `.70` was fixed by hand (`sudo -u www-data srkgenAst`).
+5. Not fixed: `postinst` line ~562 `mysql: command not found` (since 2022; harmless without MySQL).
+
+## 6.5.0-29 (2026-12-10)
+
+- Built on `.90`; sha256 `281b4fae423cf9a52251241649c496b86249721d598b28fe4406b7b4b1985f4b`; `debuild` rc 0.
+- **Raspi65 `.177`** -28 → -29: no 7601 error, `ready_*` regenerated, postinst migration fixed `<beacon-trunk-2>` endpoint `auth=`; 401/402/403 Avail.
+- Backup panel tests on `.177` (crafted zips from the Pi's own config, customer trunk inactive):
+  - zip with customer `dc=nodomain` ldif, LDAP only → `LDAP restore FAILED (backup suffix dc=nodomain is not served by this system)` / `PRESERVED`; 3 entries kept, slapd up.
+  - zip with `dc=sark,dc=local` ldif + <beacon-trunk-2> stub carrying `auth=` (CRLF), Asterisk files + LDAP → both `RESTORED`, `SAIL Asterisk platform files reapplied`; stub came back `outbound_auth=`, CR stripped; `<beacon-trunk>` `from_user`/`from_domain` kept.
+- `.177` admin password: the customer DB restore had brought the customer's admin hash; reset to a lab password (operator knows it).
 
 ## Deployed to BEACON (2026-12-10 17:40 UTC)
 
@@ -48,5 +58,5 @@ Notes:
 
 1. Customer: confirm an **outbound** call from 401 after -28.
 2. Remove `/etc/sudoers.d/90-<login>-nopasswd` on BEACON when access is no longer needed.
-3. 409 line on Snom `.172`: fix password on the phone.
-4. Fix restore items 1–3 above.
+3. 409 line on Snom `.172`: fix password on the phone (customer not concerned for now).
+4. Roll **-29** to `.70`, BEACON (next visit) and stage mules.
