@@ -4,7 +4,15 @@ Agent/session handoff notes for SAIL 6.5 work. Keep entries dated and factual so
 
 Do **not** store secrets (sudo passwords, AMI secrets, customer credentials) here.
 
-**No customer identities** either — this repo is public. Refer to customer sites by codename only (**ATLAS**, **BEACON**, **CEDAR**, **DELTA**, **EMBER**, …); no customer names, hostnames/FQDNs, public IPs, trunk/DDI numbers, tenant domains, or key-file names. The codename → customer map lives in `~/Documents/ProxmoxDocs/workingdocs/CUSTOMER_CODENAMES.md`.
+## Customer anonymity (mandatory)
+
+This repo is **public**. Every agent and every commit must anonymise customers — in workingdocs, other docs, code comments, changelogs, **commit messages**, and branch names.
+
+- Refer to customer sites by **codename only** (**ATLAS**, **BEACON**, **CEDAR**, **DELTA**, **EMBER**, …). New customer → add a codename to `~/Documents/ProxmoxDocs/workingdocs/CUSTOMER_CODENAMES.md` (private, never GitHub) **before** writing about it here.
+- Never write: customer or company names, customer box hostnames/FQDNs, public IPs, trunk/DDI/account numbers, tenant or SIP domains, SSH key-file names, sarkbak paths that embed a customer code, or customer login usernames. Use placeholders (`<atlas-fqdn>`, `<beacon-trunk>`, `<public IP>`, …).
+- Fine to name: carriers/vendors (Magrathea, voip-unlimited), phone makes, lab hosts (`.70`, Raspi65, px1), and SAIL product defaults.
+- **If in doubt whether a name refers to a customer, stop and ask the operator** before writing or committing it.
+- Before committing, grep the diff for customer names from the codename map. A leak that is pushed needs a history rewrite (done once, 2026-12-11).
 
 ## Lab source of truth (mandatory)
 
