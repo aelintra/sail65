@@ -29,7 +29,7 @@ Trusted TLS for Apache `:443` and Asterisk WSS `:8089` (WebRTC), matching PBX3â€
 |-------|--------|
 | FQDN | `<atlas-fqdn>` |
 | Elastic IP | `<atlas-eip>` (eu-west-1) |
-| SG | `<sg>` |
+| SG | see ProxmoxDocs |
 | Instance | T3 Micro, AMD64, 64â€¯GB |
 | SSH key | ATLAS key (see ProxmoxDocs) |
 | SSH user (try first) | `ubuntu` with `-i` PEM; also try `tech` |

@@ -8,12 +8,12 @@ Lab inventory/IPs: **`~/Documents/ProxmoxDocs/`** only (never GitHub).
 
 | Guest | VMID | IP | Backup | Result |
 |-------|------|-----|--------|--------|
-| `stage-CEDAR` | **401** | `.61` | `customer/<CEDAR>/sarkbak.1796270401.zip` (~32 M) | **Lab pass** — 15 exts / 25 lineio; LDAPBASE `dc=sark,dc=local`; chan_sip→PJSIP; Shorewall recovered; preferred **first cutover candidate** |
-| `stage-DELTA` | **400** | `.60` | `customer/<DELTA>/sarkbak.1796270401.zip` (~59 M) | **Partial pass** — 78 exts / 120 lineio; LDAPBASE AWS-era in globals after restore; Commit OK after perms fix |
+| stage CEDAR | **401** | `.61` | `customer/<CEDAR>/sarkbak.1796270401.zip` (~32 M) | **Lab pass** — 15 exts / 25 lineio; LDAPBASE `dc=sark,dc=local`; chan_sip→PJSIP; Shorewall recovered; preferred **first cutover candidate** |
+| stage DELTA | **400** | `.60` | `customer/<DELTA>/sarkbak.1796270401.zip` (~59 M) | **Partial pass** — 78 exts / 120 lineio; LDAPBASE AWS-era in globals after restore; Commit OK after perms fix |
 
 Both: clone tpl **100**, `tech@`, 2/4 GiB/**32 G**, sailhpe **6.5.0-1** + sail **6.5.0-27**, snaps `baseline-ubuntu-2404-2026-12-03` + `pre-restore-sail-650-27`. Keep **`sail65-app-01` (.70)** clean.
 
-Vault pages: `ProxmoxDocs/lab/docs/vms/stage/stage-CEDAR.md`, `stage-DELTA.md`.
+Vault pages: ProxmoxDocs `lab/docs/vms/stage/` pages for VMIDs 400/401.
 
 ## Restore mule recipe (repeatable)
 

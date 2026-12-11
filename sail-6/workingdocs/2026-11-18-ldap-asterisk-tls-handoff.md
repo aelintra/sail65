@@ -1,6 +1,6 @@
 # Session handoff — 2026-11-18
 
-LDAP Directory fixes ported from sail6 into sail65, packaged as **6.5.0-23** on branch **`feature/letsencrypt-apache-65018`**. Evening session: admin-password forensics + WebRTC/WebPhone debug on ATLAS cloud EC2 (`ATLAS`).
+LDAP Directory fixes ported from sail6 into sail65, packaged as **6.5.0-23** on branch **`feature/letsencrypt-apache-65018`**. Evening session: admin-password forensics + WebRTC/WebPhone debug on ATLAS cloud EC2.
 
 Detail for LDAP: [2026-11-17-ldap-contact-and-tenant-ou-fixes.md](./2026-11-17-ldap-contact-and-tenant-ou-fixes.md).  
 LE background: [2026-11-17-letsencrypt-apache-handoff.md](./2026-11-17-letsencrypt-apache-handoff.md).  
@@ -36,7 +36,7 @@ Files: `srkLDAPHelperClass`, `sarkldap/view.php`, `sarkcluster/view.php`.
 
 | Check | Result |
 |-------|--------|
-| SSH | `ubuntu` + ATLAS key (see ProxmoxDocs) OK (EIP `<atlas-eip>` also works) |
+| SSH | `ubuntu` + ATLAS key (see ProxmoxDocs) OK |
 | Current certs | LE YE2 for `<atlas-fqdn>`; sark customer symlinks → LE fullchain/privkey |
 | Transports | `transport-tls :5061`, `transport-wss :8089` up |
 | HTTPS / WSS | `/httpstatus` **200** from browser + internet; `GET /ws` → **101** with `Sec-WebSocket-Protocol: sip` |
@@ -50,7 +50,7 @@ Files: `srkLDAPHelperClass`, `sarkldap/view.php`, `sarkcluster/view.php`.
 |-------|--------|
 | FQDN | `<atlas-fqdn>` |
 | Elastic IP | `<atlas-eip>` |
-| SG | `<sg>` / `<sg>` (metadata) |
+| SG | see ProxmoxDocs |
 | SSH | `ubuntu` + ATLAS key (see ProxmoxDocs) (also try `tech`) |
 
 ## Evening session (18/11) — admin password

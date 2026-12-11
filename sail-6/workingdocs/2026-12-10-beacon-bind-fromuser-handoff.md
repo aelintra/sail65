@@ -1,6 +1,6 @@
 # Session handoff — 2026-12-10 (BEACON trunk + STATICIPV4 bind, sail 6.5.0-28)
 
-Customer **BEACON** (arm64 Pi, sail **6.5.0-27**, sailhpe **6.5.0-1**) could not dial in or out on voip-unlimited trunk `<beacon-trunk>`. Fixed on the box; product fix built as **6.5.0-28** and soaked on Raspi65 `.177`. Customer SSH details: operator / ProxmoxDocs (not here). Login user is `BEACON` (passwordless sudo via `/etc/sudoers.d/90-<login>-nopasswd` — remove when done).
+Customer **BEACON** (arm64 Pi, sail **6.5.0-27**, sailhpe **6.5.0-1**) could not dial in or out on voip-unlimited trunk `<beacon-trunk>`. Fixed on the box; product fix built as **6.5.0-28** and soaked on Raspi65 `.177`. Customer SSH details: operator / ProxmoxDocs (not here). Customer login user has temporary passwordless sudo via a `/etc/sudoers.d/90-*-nopasswd` drop-in (remove when done).
 
 ## Root causes (customer)
 
@@ -57,6 +57,6 @@ Notes:
 ## Next
 
 1. Customer: confirm an **outbound** call from 401 after -28.
-2. Remove `/etc/sudoers.d/90-<login>-nopasswd` on BEACON when access is no longer needed.
+2. Remove the temporary `/etc/sudoers.d/90-*-nopasswd` drop-in on BEACON when access is no longer needed.
 3. 409 line on Snom `.172`: fix password on the phone (customer not concerned for now).
 4. Roll **-29** to `.70`, BEACON (next visit) and stage mules.
