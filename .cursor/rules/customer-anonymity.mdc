@@ -1,0 +1,37 @@
+---
+description: Customer anonymity — this repo is public; codenames only, ask when unsure
+alwaysApply: true
+---
+
+# Customer anonymity (mandatory)
+
+`aelintra/sail65` is a **public** repo. Never put customer identities in anything that can reach GitHub: files, code comments, `debian/changelog`, commit messages, branch names, PR text.
+
+## Use codenames
+
+- Refer to customer sites by codename only: **ATLAS**, **BEACON**, **CEDAR**, **DELTA**, **EMBER**, …
+- The codename → customer map is private: `~/Documents/ProxmoxDocs/workingdocs/CUSTOMER_CODENAMES.md` (never commit it, never quote real names from it).
+- New customer → add a codename there **first**, then write about it.
+
+## Never write
+
+Customer/company names, customer box hostnames or FQDNs, public IPs, trunk/DDI/account numbers, tenant or SIP domains, SSH key-file names, backup paths embedding a customer code, customer login usernames. Use placeholders: `<atlas-fqdn>`, `<beacon-trunk>`, `<public IP>`, `<office IP>`.
+
+```text
+❌ Deployed -29 to <real hostname> for <real customer>; trunk <real number>
+✅ Deployed -29 to ATLAS (<atlas-fqdn>); trunk <beacon-trunk>
+```
+
+## Fine to name
+
+Carriers/vendors (Magrathea, voip-unlimited), phone makes (Snom, Yealink), lab hosts (`.70`, `.177` Raspi65, px1, builders), SAIL product defaults (e.g. `default_realm`).
+
+## When in doubt — ask
+
+If you are unsure whether a name, host, domain, or number belongs to a customer, **stop and ask the user** before writing or committing it.
+
+## Before every commit
+
+Grep the staged diff and the commit message for the real names in the codename map. A pushed leak needs a full history rewrite.
+
+Full policy: `sail-6/workingdocs/README.md` § Customer anonymity.
