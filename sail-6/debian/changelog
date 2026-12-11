@@ -1,3 +1,10 @@
+sail (6.5.0-30) UNRELEASED; urgency=medium
+
+  - Packaging: do not ship workingdocs/. It is developer documentation and
+    was being installed to /workingdocs on every box. Upgrading removes it.
+
+ -- KoKoSoft <admin@aelintra.com>  Fri, 11 Dec 2026 23:30:00 +0000
+
 sail (6.5.0-29) UNRELEASED; urgency=medium
 
   - Backup restore (LDAP): keep a copy of /var/lib/ldap and put it back
