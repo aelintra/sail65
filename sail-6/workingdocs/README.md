@@ -35,7 +35,8 @@ Hypervisor: **`px1`** `192.168.1.244` (SSH `root@`). Default clone: tpl **100** 
 
 | Role | Host | Access |
 |------|------|--------|
-| **sail65 lab PBX** | `192.168.1.70` (`sail65-app-01`, VMID **300** on px1) | SSH `tech@192.168.1.70`. **Passwordless sudo**. sail **6.5.0-30** + sailhpe **6.5.0-1** ( **-2** built, not installed ). Baseline `baseline-ubuntu-2404-2026-11-30`. Vault: `ProxmoxDocs/lab/docs/vms/sail65/sail65-app-01.md`. |
+| **sail65 lab PBX** | `192.168.1.70` (`sail65-app-01`, VMID **300** on px1) | SSH `tech@192.168.1.70`. **Passwordless sudo**. sail **6.5.0-30** + sailhpe **6.5.0-1** ( **-2** built, not installed ). Baseline `baseline-ubuntu-2404-2026-11-30`. Vault: `ProxmoxDocs/lab/docs/vms/sail65/sail65-app-01.md`. SIPp harness: private `sipplabs` `targets/sail65/` (see [pointer](./2026-12-12-sipplab-sail65-harness-pointer.md)). |
+| **sipplab Peer (trunk UAS)** | `192.168.1.72` (`sippuas`, VMID **302** on px1) | SSH `tech@`. SIPp Peer for sail65 tests — vault `ProxmoxDocs/lab/docs/vms/sipplab/sippuas.md`. |
 | **sail66 lab mule** | `192.168.1.71` (`sail66-app-01`, VMID **301** on px1) | SSH `tech@`. sail floor **6.5.0-27** + `/opt/sail66api` `:44300` + SPA `/sark66/`. Parallel track — see `~/GiT/sail66-master/workingdocs/AGENT_HANDOFF.md`. Vault: `ProxmoxDocs/lab/docs/vms/sail66/sail66-app-01.md`. |
 | **Customer staging (CEDAR)** | `192.168.1.61` (VMID **401**) | SSH `tech@`. sail **6.5.0-30**. **Lab pass** — preferred first migration candidate. Vault: ProxmoxDocs stage page for VMID 401. |
 | **Customer staging (DELTA)** | `192.168.1.60` (VMID **400**) | SSH `tech@`. sail **6.5.0-30**. Partial pass (LDAPBASE AWS-era). Vault: ProxmoxDocs stage page for VMID 400. |
