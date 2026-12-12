@@ -78,7 +78,7 @@ Hypervisor: **`px1`** `192.168.1.244` (SSH `root@`). Default clone: tpl **100** 
 
 ## Open TODOs
 
-- **6.5.0-30 (committed 2026-12-11, `e967ba7`):** deb no longer ships `workingdocs/` (removes `/workingdocs` on upgrade). **TODO:** build + commit the deb; install on ATLAS first (it has `/workingdocs` from -29), then `.70`, Raspi65, BEACON, stage mules.
+- **6.5.0-30 (deb shipped 2026-12-11):** deb no longer ships `workingdocs/` (removes `/workingdocs` on upgrade). Built on `.93`; sha256 `54b03bad8e65115eaa58e1f89ad1e4f9011a0593dffe6feffc1efc75fb9262d7`. **No sailhpe -3** needed (`>= 6.5.0`; **-2** current). **TODO:** install on ATLAS first (it has `/workingdocs` from -29), then `.70`, Raspi65, BEACON, stage mules.
 - **Old clones after the 2026-12-11 rewrite:** bzy54n, Kildare, px1 not checked — delete and re-clone; never push from a pre-rewrite clone.
 - Ship sail **6.5.0-28** with `sark_moh` / backup-restore asterisk perms fix; reinstall stage mules or keep hot-patch.
 - **6.5.0-28 (committed 2026-12-10):** SND trunk `outbound_auth=` + migration; trunk-name regexp; CR strip; Commit perms; **PJSIP bind to STATICIPV4** (+ restart when convenient on bind change). Installed + soaked on Raspi65 `.177`. **Deployed to customer BEACON 2026-12-10** (inbound verified; outbound re-test pending with customer). Installed on `.70` 2026-12-10 (snapshot `pre-sail-650-28`; generator hand-rerun after postinst 7601 race).

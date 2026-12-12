@@ -12,11 +12,15 @@ Customer identities had leaked into this public repo (workingdocs, changelog, co
 ## 6.5.0-30 (committed `e967ba7`, `main`)
 
 - `debian/rules`: the top-level copy now skips `workingdocs/`, so the deb no longer installs `/workingdocs` on boxes. Upgrading to -30 removes the existing `/workingdocs`.
-- Changelog entry is `UNRELEASED`. Test build on `.93` (`dpkg-buildpackage -us -uc -ui -b`): OK, 0 `workingdocs` entries.
-- **Deb not built/committed yet.** -27..-29 debs were zstd; `.93` (Debian 11) builds xz — either is installable on noble.
+- Changelog entry is `UNRELEASED`.
+
+## Deb shipped (2026-12-11 evening)
+
+- Built on **`.93`** (`debuild --no-lintian -us -uc -b`): `sail_6.5.0-30_all.deb`, xz payload, sha256 `54b03bad8e65115eaa58e1f89ad1e4f9011a0593dffe6feffc1efc75fb9262d7`.
+- `dpkg-deb` / `tar -t`: **0** `workingdocs` entries. Depends still `sailhpe (>= 6.5.0)` — **no sailhpe -3** (current **-2** is enough; no pending AGI changes).
 
 ## Open
 
-- Build + commit `sail_6.5.0-30_all.deb`; roll to ATLAS first (it carries `/workingdocs` from -29), then `.70`, Raspi65, BEACON, stage mules.
+- Roll **-30** to ATLAS first (it carries `/workingdocs` from -29), then `.70`, Raspi65, BEACON, stage mules.
 - Operator: rotate the JUNIPER trunk credential that was public in the old history.
 - Check/delete old clones on bzy54n, Kildare, px1.
