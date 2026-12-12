@@ -19,8 +19,33 @@ Customer identities had leaked into this public repo (workingdocs, changelog, co
 - Built on **`.93`** (`debuild --no-lintian -us -uc -b`): `sail_6.5.0-30_all.deb`, xz payload, sha256 `54b03bad8e65115eaa58e1f89ad1e4f9011a0593dffe6feffc1efc75fb9262d7`.
 - `dpkg-deb` / `tar -t`: **0** `workingdocs` entries. Depends still `sailhpe (>= 6.5.0)` — **no sailhpe -3** (current **-2** is enough; no pending AGI changes).
 
+## ATLAS deploy (2026-12-12)
+
+- `-29` → `-30` on `<atlas-fqdn>` (`dpkg -i`); sailhpe stayed **6.5.0-2**.
+- `/workingdocs` **removed** (was present from -29).
+- Benign noise: `pjsip.conf` symlink exists; `sqlite_sequence` parse; MySQL `CREATE USER asterisk` exists.
+- **postinst 7601 race again** despite the -29 `ss` wait — generator left `sark_pjsip_ready_*` stale until hand-run `sudo -u www-data sh /opt/sark/scripts/srkgenAst` + `core reload` (mtimes refreshed). Still open product TODO: end-of-postinst generator re-run.
+
+## `.70` deploy (2026-12-12)
+
+- `-28` → `-30` on `sail65-app-01`; sailhpe stayed **6.5.0-1**. `/workingdocs` removed.
+- Same **7601 race**; hand `srkgenAst` + `core reload` (mtimes refreshed). Benign: `pjsip.conf` symlink, `sqlite_sequence`, `mysql: command not found`.
+
+## Raspi65 + BEACON deploy (2026-12-12)
+
+- **Raspi65** `.177`: `-29` → `-30`; `/workingdocs` removed; generator OK in postinst (no 7601 miss); `<beacon-trunk>` still **active=NO**.
+- **BEACON**: `-28` → `-30` via new direct SSH (access in private `CUSTOMER_CODENAMES.md` only); `/workingdocs` removed; generator OK (`ready_*` refreshed in postinst); sailhpe stayed **-1**.
+
+## Stage mules (2026-12-12)
+
+- **CEDAR** `.61`: `-27` → `-30`; `/workingdocs` removed; **7601 race** → hand regen.
+- **DELTA** `.60`: `-27` → `-30`; `/workingdocs` removed; generator OK; PHP `$cos` foreach warning in `srkGenClass` (partial-pass noise).
+
+**-30 roll done** for planned hosts: ATLAS, `.70`, Raspi65, BEACON, CEDAR, DELTA.
+
 ## Open
 
-- Roll **-30** to ATLAS first (it carries `/workingdocs` from -29), then `.70`, Raspi65, BEACON, stage mules.
 - Operator: rotate the JUNIPER trunk credential that was public in the old history.
 - Check/delete old clones on bzy54n, Kildare, px1.
+- BEACON: remove temp sudoers drop-in when access no longer needed; outbound re-test still pending with customer.
+- Product: end-of-postinst generator re-run (7601 race still on some upgrades).

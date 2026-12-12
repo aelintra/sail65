@@ -35,14 +35,14 @@ Hypervisor: **`px1`** `192.168.1.244` (SSH `root@`). Default clone: tpl **100** 
 
 | Role | Host | Access |
 |------|------|--------|
-| **sail65 lab PBX** | `192.168.1.70` (`sail65-app-01`, VMID **300** on px1) | SSH `tech@192.168.1.70`. **Passwordless sudo**. sail **6.5.0-27** + sailhpe **6.5.0-1** ( **-2** built, not installed ). Baseline `baseline-ubuntu-2404-2026-11-30`. Vault: `ProxmoxDocs/lab/docs/vms/sail65/sail65-app-01.md`. |
+| **sail65 lab PBX** | `192.168.1.70` (`sail65-app-01`, VMID **300** on px1) | SSH `tech@192.168.1.70`. **Passwordless sudo**. sail **6.5.0-30** + sailhpe **6.5.0-1** ( **-2** built, not installed ). Baseline `baseline-ubuntu-2404-2026-11-30`. Vault: `ProxmoxDocs/lab/docs/vms/sail65/sail65-app-01.md`. |
 | **sail66 lab mule** | `192.168.1.71` (`sail66-app-01`, VMID **301** on px1) | SSH `tech@`. sail floor **6.5.0-27** + `/opt/sail66api` `:44300` + SPA `/sark66/`. Parallel track — see `~/GiT/sail66-master/workingdocs/AGENT_HANDOFF.md`. Vault: `ProxmoxDocs/lab/docs/vms/sail66/sail66-app-01.md`. |
-| **Customer staging (CEDAR)** | `192.168.1.61` (VMID **401**) | SSH `tech@`. sail **6.5.0-27**. **Lab pass** — preferred first migration candidate. Vault: ProxmoxDocs stage page for VMID 401. |
-| **Customer staging (DELTA)** | `192.168.1.60` (VMID **400**) | SSH `tech@`. sail **6.5.0-27**. Partial pass (LDAPBASE AWS-era). Vault: ProxmoxDocs stage page for VMID 400. |
-| **sail65 Pi (ARM64)** | `192.168.1.177` (`Raspi65`) | SSH `tech@192.168.1.177`. **Passwordless sudo**. sail **6.5.0-29** + sailhpe **6.5.0-1** arm64 ( **-2** built, not installed ). **Holds BEACON customer data** (2026-12-10) — trunk `<beacon-trunk>` **inactive, keep it so**. LDAP re-seeded (`dc=sark,dc=local`, 3 entries); admin password reset to a lab one (customer hash came with the restore). DHCP `.177` — reserve MAC `dc:a6:32:f2:51:d2`. Vault: `ProxmoxDocs/lab/docs/hosts/raspi65.md`. |
+| **Customer staging (CEDAR)** | `192.168.1.61` (VMID **401**) | SSH `tech@`. sail **6.5.0-30**. **Lab pass** — preferred first migration candidate. Vault: ProxmoxDocs stage page for VMID 401. |
+| **Customer staging (DELTA)** | `192.168.1.60` (VMID **400**) | SSH `tech@`. sail **6.5.0-30**. Partial pass (LDAPBASE AWS-era). Vault: ProxmoxDocs stage page for VMID 400. |
+| **sail65 Pi (ARM64)** | `192.168.1.177` (`Raspi65`) | SSH `tech@192.168.1.177`. **Passwordless sudo**. sail **6.5.0-30** + sailhpe **6.5.0-1** arm64 ( **-2** built, not installed ). **Holds BEACON customer data** (2026-12-10) — trunk `<beacon-trunk>` **inactive, keep it so**. LDAP re-seeded (`dc=sark,dc=local`, 3 entries); admin password reset to a lab one (customer hash came with the restore). DHCP `.177` — reserve MAC `dc:a6:32:f2:51:d2`. Vault: `ProxmoxDocs/lab/docs/hosts/raspi65.md`. |
 | **Deb builder (ARM)** | `192.168.1.93` (`deb11-1`, Parallels) | SSH `tech@192.168.1.93`. `Architecture: all` sail debs: `cd ~/Git/sail65/sail-6 && debuild --no-lintian -us -uc -b`. Push git from Mac. Sync with `tar`/`scp` (no Mac `rsync`). |
 | **Deb / CAGI builder (amd64)** | `192.168.1.90` (`pbx3-cagi-build-01`, VMID **800** on px1) | SSH `tech@192.168.1.90`. Prefer for amd64 tooling; sail `.deb` is `all` so ARM builder also fine. |
-| ATLAS cloud EC2 (customer/prod soak) | `<atlas-fqdn>` (`<atlas-eip>`) | Key + FQDN in ProxmoxDocs; SSH as `ubuntu`. sail **6.5.0-29** + sailhpe **6.5.0-2** (2026-12-11; pre-install backup `~ubuntu/pre629-*`). **Not** a px1 lab role. |
+| ATLAS cloud EC2 (customer/prod soak) | `<atlas-fqdn>` (`<atlas-eip>`) | Key + FQDN in ProxmoxDocs; SSH as `ubuntu`. sail **6.5.0-30** + sailhpe **6.5.0-2** (2026-12-12; `/workingdocs` removed). **Not** a px1 lab role. |
 
 ### Retired (do not use for sail65 lab)
 
@@ -55,7 +55,7 @@ Hypervisor: **`px1`** `192.168.1.244` (SSH `root@`). Default clone: tpl **100** 
 
 ## Latest handoff
 
-- [2026-12-11-history-rewrite-and-6.5.0-30-handoff.md](./2026-12-11-history-rewrite-and-6.5.0-30-handoff.md) — Customer-anonymity history rewrite of sail65 + all `pbx3-oss` repos (recreated on GitHub; repacked debs without `/workingdocs`); **6.5.0-30** stops shipping `workingdocs/` (source on `main`, deb not built).
+- [2026-12-11-history-rewrite-and-6.5.0-30-handoff.md](./2026-12-11-history-rewrite-and-6.5.0-30-handoff.md) — Customer-anonymity history rewrite; **6.5.0-30** stops shipping `workingdocs/`; roll complete (ATLAS, labs, BEACON, stage mules).
 - [2026-12-10-beacon-bind-fromuser-handoff.md](./2026-12-10-beacon-bind-fromuser-handoff.md) — BEACON: STATICIPV4 vs PJSIP `0.0.0.0` bind (Snom `403 Use Proxy`) + voip-unlimited `from_user`; **6.5.0-28** built (bind fix) and soaked on Raspi65 with customer restore; **6.5.0-29** restore/postinst fixes.
 - [2026-12-03-customer-staging-restore-handoff.md](./2026-12-03-customer-staging-restore-handoff.md) — px1 stage **CEDAR** (pass) + **DELTA** (partial); Commit/`sark_moh.conf` perms fix in tree (hot-patched; needs **-28** deb).
 - [2026-12-03-sailhpe-6502-and-session-close.md](./2026-12-03-sailhpe-6502-and-session-close.md) — sailhpe **6.5.0-2** rebuilt (peername + outboundClip); labs still on sailhpe **-1**; API Laravel DoS fixed.
@@ -78,7 +78,7 @@ Hypervisor: **`px1`** `192.168.1.244` (SSH `root@`). Default clone: tpl **100** 
 
 ## Open TODOs
 
-- **6.5.0-30 (deb shipped 2026-12-11):** deb no longer ships `workingdocs/` (removes `/workingdocs` on upgrade). Built on `.93`; sha256 `54b03bad8e65115eaa58e1f89ad1e4f9011a0593dffe6feffc1efc75fb9262d7`. **No sailhpe -3** needed (`>= 6.5.0`; **-2** current). **TODO:** install on ATLAS first (it has `/workingdocs` from -29), then `.70`, Raspi65, BEACON, stage mules.
+- **6.5.0-30 roll complete (2026-12-12):** ATLAS, `.70`, Raspi65, BEACON, CEDAR `.61`, DELTA `.60` all on **-30**; `/workingdocs` removed everywhere. 7601 race: ATLAS, `.70`, CEDAR (hand regen); Raspi65, BEACON, DELTA OK in postinst. DELTA postinst also warned `$cos` undefined in `srkGenClass` (pre-existing partial-pass noise). sha256 `54b03bad…`.
 - **Old clones after the 2026-12-11 rewrite:** bzy54n, Kildare, px1 not checked — delete and re-clone; never push from a pre-rewrite clone.
 - Ship sail **6.5.0-28** with `sark_moh` / backup-restore asterisk perms fix; reinstall stage mules or keep hot-patch.
 - **6.5.0-28 (committed 2026-12-10):** SND trunk `outbound_auth=` + migration; trunk-name regexp; CR strip; Commit perms; **PJSIP bind to STATICIPV4** (+ restart when convenient on bind change). Installed + soaked on Raspi65 `.177`. **Deployed to customer BEACON 2026-12-10** (inbound verified; outbound re-test pending with customer). Installed on `.70` 2026-12-10 (snapshot `pre-sail-650-28`; generator hand-rerun after postinst 7601 race).
