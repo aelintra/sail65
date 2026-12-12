@@ -23,6 +23,6 @@
 
 - **No DAHDI / no multicast** automation.
 - **Hotdesk** under review — do not automate until decided.
-- Next serious L1: groups/IVR/pickup/OC/queue + asserts + nightly gate (~15–22 engineer-days). Details in sipplabs next-agent doc.
+- **Serious L1 pack IDs landed (2026-12-12):** ring/hunt/pickup/OC/queue/IVR + `scripts/sail65-assert.sh`. Pack is **15** IDs. Remaining: nightly LAN gate + provision wipe harden. Details in sipplabs `workingdocs/2026-12-12-sail65-serious-l1-handoff.md`.
 
 Do not commit customer secrets or lab passwords here.

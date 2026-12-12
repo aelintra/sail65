@@ -56,6 +56,7 @@ Hypervisor: **`px1`** `192.168.1.244` (SSH `root@`). Default clone: tpl **100** 
 
 ## Latest handoff
 
+- [2026-12-12-sipplab-sail65-harness-pointer.md](./2026-12-12-sipplab-sail65-harness-pointer.md) — SIPp serious L1 pack IDs green (15); work in private `sipplabs`.
 - [2026-12-11-history-rewrite-and-6.5.0-30-handoff.md](./2026-12-11-history-rewrite-and-6.5.0-30-handoff.md) — Customer-anonymity history rewrite; **6.5.0-30** stops shipping `workingdocs/`; roll complete (ATLAS, labs, BEACON, stage mules).
 - [2026-12-10-beacon-bind-fromuser-handoff.md](./2026-12-10-beacon-bind-fromuser-handoff.md) — BEACON: STATICIPV4 vs PJSIP `0.0.0.0` bind (Snom `403 Use Proxy`) + voip-unlimited `from_user`; **6.5.0-28** built (bind fix) and soaked on Raspi65 with customer restore; **6.5.0-29** restore/postinst fixes.
 - [2026-12-03-customer-staging-restore-handoff.md](./2026-12-03-customer-staging-restore-handoff.md) — px1 stage **CEDAR** (pass) + **DELTA** (partial); Commit/`sark_moh.conf` perms fix in tree (hot-patched; needs **-28** deb).
