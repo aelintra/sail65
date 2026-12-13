@@ -24,5 +24,6 @@
 - **No DAHDI / no multicast** automation.
 - **Hotdesk** under review — do not automate until decided.
 - **Serious L1 pack IDs landed (2026-12-12):** ring/hunt/pickup/OC/queue/IVR + `scripts/sail65-assert.sh`. Pack is **15** IDs. Remaining: nightly LAN gate + provision wipe harden. Details in sipplabs `workingdocs/2026-12-12-sail65-serious-l1-handoff.md`.
+- **TODO — registered trunks:** fixture is trusted-only. Add **SND** (we register out to Peer) and **RCV** (Peer registers in to DUT). Tracked in sipplabs `workingdocs/TODO.md`.
 
 Do not commit customer secrets or lab passwords here.

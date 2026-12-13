@@ -417,11 +417,22 @@ fi
 #stopped for the upgrade - bring it up and wait for it to listen first.
 #(Check with ss, not a probe connection: the helper dies of SIGPIPE if
 #the client hangs up before it writes its banner.)
+#prerm also rm -rf /etc/service/srk* — ensure the runit symlink exists
+#before waiting (early install may have linked it; upgrades need this).
+[ ! -L /etc/service/srk-ua-helper ] && ln -s /opt/sark/service/srk-ua-helper /etc/service
 sv u srk-ua-helper >/dev/null 2>&1 || true
-for i in $(seq 1 15); do
-    ss -ltn 2>/dev/null | grep -q '127\.0\.0\.1:7601 ' && break
+_helper_up=0
+for i in $(seq 1 30); do
+    if ss -ltn 2>/dev/null | grep -q '127\.0\.0\.1:7601 '; then
+        _helper_up=1
+        break
+    fi
     sleep 1
 done
+if [ "$_helper_up" != "1" ]; then
+    echo "Warning: srk-ua-helper not listening on 127.0.0.1:7601 after 30s; generator may leave sark_pjsip_ready_* stale" >&2
+fi
+unset _helper_up
 
 #Rebuild the SARK database
 /bin/sh /opt/sark/scripts/srkV4reloader.sh
@@ -484,6 +495,13 @@ if [ -e /opt/sark/cache/1762292000.db_v4_f2b_panel ]; then
 	mv -f /opt/sark/cache/1762292000.db_v4_f2b_panel /opt/sark/always/ 2>/dev/null || true
 fi
 if command -v fail2ban-client >/dev/null 2>&1; then
+	# Ubuntu 24.04 stock fail2ban 1.0.2-3 crashes on Python 3.12
+	# (No module named 'asynchat'); fixed in noble-updates 1.0.2-3ubuntu0.1.
+	if ! python3 -c 'import asynchat' >/dev/null 2>&1; then
+		echo "Warning: fail2ban is likely broken on this box (Python 3.12 missing asynchat)." >&2
+		echo "  Enable noble-updates / noble-backports and upgrade fail2ban" >&2
+		echo "  (need 1.0.2-3ubuntu0.1 or later), then: systemctl restart fail2ban" >&2
+	fi
 	if fail2ban-client -t >/dev/null 2>&1; then
 		fail2ban-client reload >/dev/null 2>&1 || systemctl reload fail2ban >/dev/null 2>&1 || true
 	else
@@ -567,6 +585,30 @@ usermod -a -G sudo console
 sv d srk-ua-helper
 sleep 1
 sv u srk-ua-helper
+
+#Safety net for the postinst 7601 race: even with the wait above the
+#reloader, some upgrades still leave sark_pjsip_ready_* stale (runsvdir
+#rescan after prerm). Wait again after the helper bounce, then re-run
+#the generator as www-data and reload Asterisk when the dialplan files move.
+_helper_up=0
+for i in $(seq 1 30); do
+    if ss -ltn 2>/dev/null | grep -q '127\.0\.0\.1:7601 '; then
+        _helper_up=1
+        break
+    fi
+    sleep 1
+done
+if [ "$_helper_up" = "1" ] && [ -x /opt/sark/scripts/srkgenAst ]; then
+    echo "Re-running Asterisk generator after helper restart"
+    sudo -u www-data sh /opt/sark/scripts/srkgenAst || \
+        echo "Warning: end-of-postinst srkgenAst failed" >&2
+    if command -v asterisk >/dev/null 2>&1 && asterisk -rx 'core show version' >/dev/null 2>&1; then
+        asterisk -rx 'core reload' >/dev/null 2>&1 || true
+    fi
+else
+    echo "Warning: skipping end-of-postinst generator (helper not on 7601)" >&2
+fi
+unset _helper_up
 
 #add definitions to MySQL
 mysql -u root < /opt/sark/cache/cdr-mysql-setup.sql

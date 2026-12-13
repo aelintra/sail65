@@ -1,3 +1,23 @@
+sail (6.5.0-31) UNRELEASED; urgency=medium
+
+  - postinst: ensure srk-ua-helper runit symlink after prerm; wait up to 30s
+    for 127.0.0.1:7601; after the final helper bounce, re-run srkgenAst as
+    www-data and core reload. Closes the upgrade race that left
+    sark_pjsip_ready_* stale despite the earlier wait.
+  - srkFail2banMail: treat factory SUPEMAIL admin@yourco.com / admin@pbx3.com
+    as unset; treat stock ssmtp mailhub=mail as unset unless "mail" resolves
+    (stops action_mw "Cannot open mail:25" on every ban when SMTP is still
+    factory defaults).
+  - RINGALL factory outcome: Hangup instead of Operator (SYSOP=RINGALL +
+    Operator → self-loop). once SQL updates existing RINGALL rows that still
+    have outcome=Operator.
+  - sark_pjsip_trunk_sndreg.tmpl: commented from_user/from_domain hint for
+    carriers that reject Spoofed From-URI (e.g. voip-unlimited).
+  - postinst: warn when Python 3.12 lacks asynchat (fail2ban 1.0.2-3 on
+    Ubuntu 24.04 without noble-updates).
+
+ -- KoKoSoft <admin@aelintra.com>  Sat, 12 Dec 2026 23:30:00 +0000
+
 sail (6.5.0-30) UNRELEASED; urgency=medium
 
   - Packaging: do not ship workingdocs/. It is developer documentation and

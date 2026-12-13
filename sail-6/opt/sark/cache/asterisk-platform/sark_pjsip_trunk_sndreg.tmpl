@@ -11,6 +11,11 @@ allow=alaw
 outbound_auth=$trunk
 aors=$trunk
 direct_media=no
+; Optional — some carriers (e.g. voip-unlimited) reject outbound with
+; "403 Spoofed From-URI Detected" unless From matches the trunk account.
+; Uncomment and Commit (values are filled from the trunk row):
+;from_user=$trunk
+;from_domain=$host
 
 [$trunk]
 type=registration

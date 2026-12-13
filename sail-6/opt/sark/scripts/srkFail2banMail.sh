@@ -27,9 +27,22 @@ done
 mkdir -p /etc/fail2ban/jail.d
 
 is_placeholder_hub() {
-	# "mail" is a valid ssmtp mailhub name (simple local MTA alias), not a stub.
+	# Stock ssmtp ships mailhub=mail (often unresolvable). Treat empty /
+	# loopback / unresolved "mail" as unset; a resolvable "mail" host is OK.
 	case "$1" in
 		""|localhost|127.0.0.1|::1) return 0 ;;
+		mail)
+			getent hosts mail >/dev/null 2>&1 && return 1
+			return 0
+			;;
+		*) return 1 ;;
+	esac
+}
+
+is_placeholder_dest() {
+	# Factory Globals SUPEMAIL / user seed addresses — not a real alert inbox.
+	case "$1" in
+		""|admin@yourco.com|admin@pbx3.com) return 0 ;;
 		*) return 1 ;;
 	esac
 }
@@ -89,8 +102,14 @@ if [ "$PREF" = "off" ] || [ "$PREF" = "no" ]; then
 	exit 0
 fi
 
-if is_placeholder_hub "$HUB_HOST" || [ -z "$DEST" ]; then
-	remove_mail
+if is_placeholder_hub "$HUB_HOST"; then
+	remove_mail "SMTP mailhub unset or placeholder ($HUB_HOST)"
+	reload_f2b || true
+	exit 0
+fi
+
+if is_placeholder_dest "$DEST"; then
+	remove_mail "alert email unset or factory placeholder ($DEST)"
 	reload_f2b || true
 	exit 0
 fi

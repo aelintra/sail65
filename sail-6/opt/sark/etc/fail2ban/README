@@ -25,9 +25,11 @@ Target platform: **Ubuntu 24.04 LTS.** SAIL keeps Shorewall as the ban backend.
 
 ## Ban email
 
-When `/etc/ssmtp/ssmtp.conf` has a usable `mailhub` (ssmtp; often named `mail`) and
-Globals `SUPEMAIL` (or `EMAILALERT`) is set, fail2ban uses `action_mw` (ban + mail)
-via generated `sail-mail.conf`. Empty/`localhost` hubs are ignored. Preference file
+When `/etc/ssmtp/ssmtp.conf` has a usable `mailhub` and Globals `SUPEMAIL` (or
+`EMAILALERT`) is set to a real address, fail2ban uses `action_mw` (ban + mail)
+via generated `sail-mail.conf`. Ignored as unset: empty/`localhost` hubs, stock
+`mailhub=mail` unless `mail` resolves, and factory placeholders
+`admin@yourco.com` / `admin@pbx3.com`. Preference file
 `/opt/sark/cache/f2b-mail.pref` (`on`/`off`) is toggled from **IP Settings**; SMTP
 save refreshes the fragment.
 
@@ -40,8 +42,9 @@ extras in `/opt/sark/cache/f2b-ignoreip.extra`).
 
 ## Ubuntu 24.04 notes
 
-- Fail2ban 1.0.2-3 can fail under Python 3.12 (`No module named 'asynchat'`). Prefer
-  fail2ban **1.1.0 or later** when Ubuntu publishes it; until then watch `systemctl status fail2ban`.
+- Fail2ban **1.0.2-3** crashes under Python 3.12 (`No module named 'asynchat'`).
+  Enable **noble-updates** (and preferably noble-backports) and install
+  **1.0.2-3ubuntu0.1** or later. postinst warns when `asynchat` is missing.
 - Validate: `sudo fail2ban-client -t`
 - Status: `sudo fail2ban-client status`
 - Confirm Asterisk watches a file: `sudo fail2ban-client status asterisk` should list a log path, not only journal matches.
