@@ -57,9 +57,11 @@ Hypervisor: **`px1`** `192.168.1.244` (SSH `root@`). Default clone: tpl **100** 
 
 ## Latest handoff
 
-- [2026-12-12-sail65-install-01-handoff.md](./2026-12-12-sail65-install-01-handoff.md) — New install/reset mule **`.73`** / VMID **303**; `.70` stays SIPp-only.
-- [2026-12-12-product-todos-65031-handoff.md](./2026-12-12-product-todos-65031-handoff.md) — Open product TODOs as **6.5.0-31** (7601 regen, fail2ban mail, RINGALL Hangup, sndreg hint, asynchat warn). Deb built on `.93` sha256 `638eacbe…` — not installed yet.
-- [2026-12-12-sipplab-sail65-harness-pointer.md](./2026-12-12-sipplab-sail65-harness-pointer.md) — SIPp serious L1 pack IDs green (15); work in private `sipplabs`.
+- [2026-12-12-session-end-handoff.md](./2026-12-12-session-end-handoff.md) — Session close: **-31** Packagecloud-ready; `.73` mule; `.70`/Raspi65 on **-31** + sailhpe **-2**.
+- [2026-12-12-65031-pre-packagecloud-handoff.md](./2026-12-12-65031-pre-packagecloud-handoff.md) — Lab gate detail (virgin / SIPp 14/14 / ARM).
+- [2026-12-12-sail65-install-01-handoff.md](./2026-12-12-sail65-install-01-handoff.md) — Install/reset mule **`.73`** / VMID **303**; `.70` stays SIPp-only.
+- [2026-12-12-product-todos-65031-handoff.md](./2026-12-12-product-todos-65031-handoff.md) — Product TODOs landed as **6.5.0-31**.
+- [2026-12-12-sipplab-sail65-harness-pointer.md](./2026-12-12-sipplab-sail65-harness-pointer.md) — SIPp harness in private `sipplabs`.
 - [2026-12-11-history-rewrite-and-6.5.0-30-handoff.md](./2026-12-11-history-rewrite-and-6.5.0-30-handoff.md) — Customer-anonymity history rewrite; **6.5.0-30** stops shipping `workingdocs/`; roll complete (ATLAS, labs, BEACON, stage mules).
 - [2026-12-10-beacon-bind-fromuser-handoff.md](./2026-12-10-beacon-bind-fromuser-handoff.md) — BEACON: STATICIPV4 vs PJSIP `0.0.0.0` bind (Snom `403 Use Proxy`) + voip-unlimited `from_user`; **6.5.0-28** built (bind fix) and soaked on Raspi65 with customer restore; **6.5.0-29** restore/postinst fixes.
 - [2026-12-03-customer-staging-restore-handoff.md](./2026-12-03-customer-staging-restore-handoff.md) — px1 stage **CEDAR** (pass) + **DELTA** (partial); Commit/`sark_moh.conf` perms fix in tree (hot-patched; needs **-28** deb).
@@ -83,15 +85,13 @@ Hypervisor: **`px1`** `192.168.1.244` (SSH `root@`). Default clone: tpl **100** 
 
 ## Open TODOs
 
-- **Packagecloud 6.5.0-31:** lab gate **ready** — committed `65ca612`; virgin `.73` OK; `.70` upgrade + SIPp **14/14** (excl. `dnd-cfim` harness assert — product DND is CF-to-self/VM, not AstDB `DND`); Raspi65 ARM upgrade OK (BEACON trunks still inactive). Publish sail **-31** and prefer sailhpe **-2** together. Then ATLAS / BEACON / stage.
-- **6.5.0-30 roll complete (2026-12-12):** ATLAS, `.70`, Raspi65, BEACON, CEDAR `.61`, DELTA `.60` all on **-30**; `/workingdocs` removed. sha256 `54b03bad…`.
+- **Packagecloud:** publish sail **6.5.0-31** (+ prefer sailhpe **6.5.0-2** amd64/arm64). Lab gate done — see session-end handoff.
+- **Customer roll after publish:** ATLAS, BEACON, CEDAR/DELTA. Never enable BEACON trunks on Raspi65 lab.
 - **Old clones after the 2026-12-11 rewrite:** bzy54n, Kildare, px1 not checked — delete and re-clone; never push from a pre-rewrite clone.
-- **SIPp registered trunks on `.70`:** harness today is **trusted only** (`sipp-trunk` → `sippuas` `.72`). **TODO** (sipplabs `workingdocs/TODO.md`): pack IDs for **SND** (DUT registers out) and **RCV** (Peer registers in to us). LAN Peer only — no Magrathea for sail65.
-- **SND trunk From-URI UI (optional):** template has a commented hint in **-31**; still no dedicated trunk fields. Same TODO for sail66 (item 8) and pbx3 (0w).
-- **Ubuntu 24.04 / noble-updates:** postinst warns on missing `asynchat` (**-31**). Still check other customer Pi images / install docs so `noble-updates` is present at install time.
-- **RINGALL sailhpe guard:** factory/once fixed in **-31**; still want sailhpe `RingGroup` guard (outcome resolving back to same group → busy/hangup) in the AGI repo.
-- Continue customer migration soak: **CEDAR** first; then EMBER / others via `stage-*` or rollback to `pre-restore-sail-650-27`.
-- Install sailhpe **6.5.0-2** on `.70` + `.177`; sync ProxmoxDocs host pages same session.
+- **SIPp (sipplabs TODO):** rewrite `dnd-cfim` assert (CF-to-self → VM); add **SND**/**RCV** registered-trunk pack IDs.
+- **SND trunk From-URI UI (optional):** commented hint in **-31**; no dedicated fields yet.
+- **asynchat warn polish:** postinst warns on missing module even when fail2ban `1.0.2-3ubuntu0.1` is healthy.
+- **RINGALL sailhpe guard:** factory/once fixed in **-31**; AGI same-group loop guard still open in sailhpe.
+- Continue customer migration soak: **CEDAR** first; then EMBER / others.
 - BEACON: outbound re-test pending; remove temp sudoers drop-in when access no longer needed.
-- `sail65-app-01` (`.70`): slapd/Directory **done** (2026-11-30); optional browser Directory/tenant OU smoke.
-- Optional: `/opt/sark65api_L12` on lab; `sark_includes`; docs; deb prune; missing **-16/17** debs.
+- Optional: browser Directory smoke on `.70`; `/opt/sark65api_L12`; `sark_includes`; docs prune.
