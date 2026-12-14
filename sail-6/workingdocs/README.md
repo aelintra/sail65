@@ -42,7 +42,7 @@ Hypervisor: **`px1`** `192.168.1.244` (SSH `root@`). Default clone: tpl **100** 
 | **Customer staging (CEDAR)** | `192.168.1.61` (VMID **401**) | SSH `tech@`. sail **6.5.0-30**. **Lab pass** — preferred first migration candidate. Vault: ProxmoxDocs stage page for VMID 401. |
 | **Customer staging (DELTA)** | `192.168.1.60` (VMID **400**) | SSH `tech@`. sail **6.5.0-30**. Partial pass (LDAPBASE AWS-era). Vault: ProxmoxDocs stage page for VMID 400. |
 | **sail65 Pi (ARM64)** | `192.168.1.177` (`Raspi65`) | SSH `tech@192.168.1.177`. **Passwordless sudo**. sail **6.5.0-31** + sailhpe **6.5.0-2** arm64. **Holds BEACON customer data** — trunks **active=NO, keep it so**. DHCP `.177` — reserve MAC `dc:a6:32:f2:51:d2`. Vault: `ProxmoxDocs/lab/docs/hosts/raspi65.md`. |
-| **Deb builder (ARM)** | `192.168.1.93` (`deb11-1`, Parallels) | SSH `tech@192.168.1.93`. `Architecture: all` sail debs: `cd ~/Git/sail65/sail-6 && debuild --no-lintian -us -uc -b`. Push git from Mac. Sync with `tar`/`scp` (no Mac `rsync`). |
+| **Deb builder (ARM)** | `192.168.1.94` (`arm-build-01`, VMware Fusion) | SSH `tech@192.168.1.94`. `Architecture: all` sail debs: `cd ~/Git/sail65/sail-6 && debuild --no-lintian -us -uc -b`. Push git from Mac. Sync with `rsync` from Mac `~/GiT`. |
 | **Deb / CAGI builder (amd64)** | `192.168.1.90` (`pbx3-cagi-build-01`, VMID **800** on px1) | SSH `tech@192.168.1.90`. Prefer for amd64 tooling; sail `.deb` is `all` so ARM builder also fine. |
 | ATLAS cloud EC2 (customer/prod soak) | `<atlas-fqdn>` (`<atlas-eip>`) | Key + FQDN in ProxmoxDocs; SSH as `ubuntu`. sail **6.5.0-30** + sailhpe **6.5.0-2** (2026-12-12; `/workingdocs` removed). **Not** a px1 lab role. |
 
@@ -50,7 +50,7 @@ Hypervisor: **`px1`** `192.168.1.244` (SSH `root@`). Default clone: tpl **100** 
 
 | Old | Notes |
 |-----|-------|
-| `192.168.1.78` | Former ARM builder IP — vacated; use **`.93`**. |
+| `192.168.1.78` | Former ARM builder IP — vacated; use **`.94`** (`arm-build-01`). |
 | `192.168.1.135` (`ubu2204arm`) | ATLAS lab Parallels — retired with old test fleet. |
 | `192.168.1.130` (`adler`) | Retired with old test fleet. |
 | `192.168.1.12` (`retired-test-host`) | Retired with old test fleet. |
