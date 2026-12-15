@@ -60,7 +60,7 @@ Hypervisor: **`px1`** `192.168.1.244` (SSH `root@`). Default clone: tpl **100** 
 
 ## Latest handoff
 
-- [2026-12-15-session-end-handoff.md](./2026-12-15-session-end-handoff.md) — Session close: **-31** deb on GitHub (`99e0941`); Domain **`.74`**; ARM builder **`.94`**.
+- [2026-12-15-session-end-handoff.md](./2026-12-15-session-end-handoff.md) — **-31** on GitHub + **Packagecloud published**; Domain **`.74`**; ARM **`.94`**.
 - [2026-12-12-session-end-handoff.md](./2026-12-12-session-end-handoff.md) — **-31** lab gate; `.73` mule; `.70`/Raspi65 on **-31** + sailhpe **-2**.
 - [2026-12-12-65031-pre-packagecloud-handoff.md](./2026-12-12-65031-pre-packagecloud-handoff.md) — Lab gate detail (virgin / SIPp 14/14 / ARM).
 - [2026-12-12-sail65-install-01-handoff.md](./2026-12-12-sail65-install-01-handoff.md) — Install/reset mule **`.73`** / VMID **303**; `.70` stays SIPp-only.
@@ -89,8 +89,7 @@ Hypervisor: **`px1`** `192.168.1.244` (SSH `root@`). Default clone: tpl **100** 
 
 ## Open TODOs
 
-- **Packagecloud:** publish sail **6.5.0-31** from GitHub (`sail_6.5.0-31_all.deb`, sha256 `638eacbe…`) + prefer sailhpe **6.5.0-2** amd64/arm64.
-- **Customer roll after publish:** ATLAS, BEACON, CEDAR/DELTA. Never enable BEACON trunks on Raspi65 lab.
+- **Customer roll (Packagecloud **-31** published 2026-12-15):** ATLAS, BEACON, CEDAR/DELTA. Never enable BEACON trunks on Raspi65 lab.
 - **Old clones after the 2026-12-11 rewrite:** bzy54n, Kildare, px1 not checked — delete and re-clone; never push from a pre-rewrite clone.
 - **SIPp (sipplabs TODO):** rewrite `dnd-cfim` assert (CF-to-self → VM); add **SND**/**RCV** registered-trunk pack IDs.
 - **SND trunk From-URI UI (optional):** commented hint in **-31**; no dedicated fields yet.
