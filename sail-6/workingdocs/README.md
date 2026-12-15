@@ -37,6 +37,7 @@ Hypervisor: **`px1`** `192.168.1.244` (SSH `root@`). Default clone: tpl **100** 
 |------|------|--------|
 | **sail65 SIPp DUT** | `192.168.1.70` (`sail65-app-01`, VMID **300** on px1) | SSH `tech@192.168.1.70`. **Passwordless sudo**. sail **6.5.0-31** + sailhpe **6.5.0-2**. **Keep for SIPp** — do not roll for virgin installs. Snap `pre-sail-650-31`. Vault: `ProxmoxDocs/lab/docs/vms/sail65/sail65-app-01.md`. Harness: private `sipplabs` `targets/sail65/` (see [pointer](./2026-12-12-sipplab-sail65-harness-pointer.md)). |
 | **sail65 install mule** | `192.168.1.73` (`sail65-install-01`, VMID **303** on px1) | SSH `tech@192.168.1.73`. **Passwordless sudo**. sail **6.5.0-31** + sailhpe **6.5.0-2** (virgin soak). Baseline `baseline-ubuntu-2404-2026-12-12` for reset. Vault: `ProxmoxDocs/lab/docs/vms/sail65/sail65-install-01.md`. |
+| **sipplab Domain (phones)** | `192.168.1.74` (`sippuac`, VMID **304** on px1) | SSH `tech@`. SIPp Domain for sail65 — was Parallels `.139`. Vault/handoff in private `sipplabs`. |
 | **sipplab Peer (trunk UAS)** | `192.168.1.72` (`sippuas`, VMID **302** on px1) | SSH `tech@`. SIPp Peer for sail65 tests — vault `ProxmoxDocs/lab/docs/vms/sipplab/sippuas.md`. |
 | **sail66 lab mule** | `192.168.1.71` (`sail66-app-01`, VMID **301** on px1) | SSH `tech@`. sail floor **6.5.0-27** + `/opt/sail66api` `:44300` + SPA `/sark66/`. Parallel track — see `~/GiT/sail66-master/workingdocs/AGENT_HANDOFF.md`. Vault: `ProxmoxDocs/lab/docs/vms/sail66/sail66-app-01.md`. |
 | **Customer staging (CEDAR)** | `192.168.1.61` (VMID **401**) | SSH `tech@`. sail **6.5.0-30**. **Lab pass** — preferred first migration candidate. Vault: ProxmoxDocs stage page for VMID 401. |
@@ -51,13 +52,16 @@ Hypervisor: **`px1`** `192.168.1.244` (SSH `root@`). Default clone: tpl **100** 
 | Old | Notes |
 |-----|-------|
 | `192.168.1.78` | Former ARM builder IP — vacated; use **`.94`** (`arm-build-01`). |
+| `192.168.1.93` (`deb11-1`) | Former Parallels ARM builder — prefer **`.94`**. |
+| `192.168.1.139` (`sippuac` Parallels) | Domain SIPp — moved to px1 **`.74`** / VMID **304**. |
 | `192.168.1.135` (`ubu2204arm`) | ATLAS lab Parallels — retired with old test fleet. |
 | `192.168.1.130` (`adler`) | Retired with old test fleet. |
 | `192.168.1.12` (`retired-test-host`) | Retired with old test fleet. |
 
 ## Latest handoff
 
-- [2026-12-12-session-end-handoff.md](./2026-12-12-session-end-handoff.md) — Session close: **-31** Packagecloud-ready; `.73` mule; `.70`/Raspi65 on **-31** + sailhpe **-2**.
+- [2026-12-15-session-end-handoff.md](./2026-12-15-session-end-handoff.md) — Session close: **-31** deb on GitHub (`99e0941`); Domain **`.74`**; ARM builder **`.94`**.
+- [2026-12-12-session-end-handoff.md](./2026-12-12-session-end-handoff.md) — **-31** lab gate; `.73` mule; `.70`/Raspi65 on **-31** + sailhpe **-2**.
 - [2026-12-12-65031-pre-packagecloud-handoff.md](./2026-12-12-65031-pre-packagecloud-handoff.md) — Lab gate detail (virgin / SIPp 14/14 / ARM).
 - [2026-12-12-sail65-install-01-handoff.md](./2026-12-12-sail65-install-01-handoff.md) — Install/reset mule **`.73`** / VMID **303**; `.70` stays SIPp-only.
 - [2026-12-12-product-todos-65031-handoff.md](./2026-12-12-product-todos-65031-handoff.md) — Product TODOs landed as **6.5.0-31**.
@@ -85,7 +89,7 @@ Hypervisor: **`px1`** `192.168.1.244` (SSH `root@`). Default clone: tpl **100** 
 
 ## Open TODOs
 
-- **Packagecloud:** publish sail **6.5.0-31** (+ prefer sailhpe **6.5.0-2** amd64/arm64). Lab gate done — see session-end handoff.
+- **Packagecloud:** publish sail **6.5.0-31** from GitHub (`sail_6.5.0-31_all.deb`, sha256 `638eacbe…`) + prefer sailhpe **6.5.0-2** amd64/arm64.
 - **Customer roll after publish:** ATLAS, BEACON, CEDAR/DELTA. Never enable BEACON trunks on Raspi65 lab.
 - **Old clones after the 2026-12-11 rewrite:** bzy54n, Kildare, px1 not checked — delete and re-clone; never push from a pre-rewrite clone.
 - **SIPp (sipplabs TODO):** rewrite `dnd-cfim` assert (CF-to-self → VM); add **SND**/**RCV** registered-trunk pack IDs.

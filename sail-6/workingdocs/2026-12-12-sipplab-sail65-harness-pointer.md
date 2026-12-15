@@ -15,7 +15,7 @@
 
 ## Lab roles
 
-- Domain: `sippuac` `192.168.1.139`
+- Domain: `sippuac` `192.168.1.74` (px1 VMID **304**; was Parallels `.139`)
 - Peer trunk UAS: `sippuas` `192.168.1.72` (px1 VMID **302**) — LAN only, not Magrathea EIP
 - DUT: `sail65-app-01` `192.168.1.70`
 

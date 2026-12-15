@@ -4,7 +4,7 @@
 
 | Item | State |
 |------|--------|
-| sail **6.5.0-31** | On `main` (`65ca612`+); deb sha256 `638eacbe…`; **Packagecloud-ready** (operator publish) |
+| sail **6.5.0-31** | On `main` (`65ca612`+); deb on GitHub as `sail_6.5.0-31_all.deb` (`99e0941`, sha256 `638eacbe…`); **Packagecloud-ready** |
 | sailhpe **6.5.0-2** | On `.70` (amd64) + `.177` (arm64); publish with **-31** if possible (Packagecloud still **-1**) |
 | `.73` `sail65-install-01` (303) | Install/reset mule; baseline `baseline-ubuntu-2404-2026-12-12`; virgin **-31** soak done |
 | `.70` `sail65-app-01` (300) | **SIPp DUT only**; **-31** + snap `pre-sail-650-31`; pack **14/14** |
