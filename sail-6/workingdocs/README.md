@@ -60,6 +60,8 @@ Hypervisor: **`px1`** `192.168.1.244` (SSH `root@`). Default clone: tpl **100** 
 
 ## Latest handoff
 
+- [2026-12-15-session-end-blf-65032.md](./2026-12-15-session-end-blf-65032.md) — **-32** BLF fix on GitHub; **CHEMSPILL** live; Packagecloud pending.
+- [2026-12-15-pjsip-blf-65032-handoff.md](./2026-12-15-pjsip-blf-65032-handoff.md) — PJSIP BLF detail; lab gate + **CHEMSPILL** apply.
 - [2026-12-15-session-end-handoff.md](./2026-12-15-session-end-handoff.md) — **-31** on GitHub + **Packagecloud published**; Domain **`.74`**; ARM **`.94`**.
 - [2026-12-12-session-end-handoff.md](./2026-12-12-session-end-handoff.md) — **-31** lab gate; `.73` mule; `.70`/Raspi65 on **-31** + sailhpe **-2**.
 - [2026-12-12-65031-pre-packagecloud-handoff.md](./2026-12-12-65031-pre-packagecloud-handoff.md) — Lab gate detail (virgin / SIPp 14/14 / ARM).
@@ -89,7 +91,8 @@ Hypervisor: **`px1`** `192.168.1.244` (SSH `root@`). Default clone: tpl **100** 
 
 ## Open TODOs
 
-- **Customer roll (Packagecloud **-31** published 2026-12-15):** ATLAS, BEACON, CEDAR/DELTA. Never enable BEACON trunks on Raspi65 lab.
+- **Packagecloud **-32**:** publish when ready. CHEMSPILL already on **-32**; residual NOTICEs = missing BLF targets (customer list in private ProxmoxDocs).
+- **Customer roll:** ATLAS / BEACON / CEDAR/DELTA still on older floor for most; prefer **-32** once Packagecloud has it. Never enable BEACON trunks on Raspi65 lab.
 - **Old clones after the 2026-12-11 rewrite:** bzy54n, Kildare, px1 not checked — delete and re-clone; never push from a pre-rewrite clone.
 - **SIPp (sipplabs TODO):** rewrite `dnd-cfim` assert (CF-to-self → VM); add **SND**/**RCV** registered-trunk pack IDs.
 - **SND trunk From-URI UI (optional):** commented hint in **-31**; no dedicated fields yet.

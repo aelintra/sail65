@@ -1,3 +1,15 @@
+sail (6.5.0-32) UNRELEASED; urgency=medium
+
+  - PJSIP BLF: set subscribe_context=extensions on phone/WebRTC templates
+    (chan_sip had subscribecontext=extensions; PJSIP was falling back to
+    context=internal and failing state subscriptions). Commit injects the
+    setting into ready_phones when missing so existing per-phone stubs
+    do not need hand-editing.
+  - Dialplan hints for SIP technology phones follow globals SIPDRIVER
+    (PJSIP/… when the engine is PJSIP) instead of hardcoding SIP/.
+
+ -- KoKoSoft <admin@aelintra.com>  Tue, 15 Dec 2026 21:30:00 +0000
+
 sail (6.5.0-31) UNRELEASED; urgency=medium
 
   - postinst: ensure srk-ua-helper runit symlink after prerm; wait up to 30s

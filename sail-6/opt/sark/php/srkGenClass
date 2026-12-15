@@ -529,7 +529,22 @@ private function xlatePjsipBuff(&$buffer,$row) {
 	}
 	else if (!empty($row['passwd'])) {
 		$buffer = preg_replace ( '/\$password/',$row['passwd'], $buffer );
-	}	
+	}
+/*
+ * chan_sip used subscribecontext=extensions. PJSIP endpoints only had
+ * context=internal, so BLF SUBSCRIBE looked for hints in the wrong
+ * context. Inject on Commit so existing per-phone instance files pick
+ * it up without rewriting each stub.
+ */
+	if (strpos($buffer, 'subscribe_context=') === false
+		&& strpos($buffer, 'context=internal') !== false) {
+		$buffer = preg_replace(
+			'/context=internal/',
+			"context=internal\nsubscribe_context=extensions",
+			$buffer,
+			1
+		);
+	}
 	return True;			
 }
 
@@ -984,7 +999,7 @@ try {
 			$OUT .= "\texten => " . $IPphone['pkey'] . ",1,agi(sarkhpe,InCall,,,)\n";
 		}
 		elseif ($IPphone['technology'] == "SIP" ) {
-			$OUT .= "\texten => " . $IPphone['pkey'] . ",hint,SIP/" . $IPphone['pkey'] . "\n";
+			$OUT .= "\texten => " . $IPphone['pkey'] . ",hint," . $this->globals['SIPDRIVER'] . "/" . $IPphone['pkey'] . "\n";
 			$OUT .= "\texten => " . $IPphone['pkey'] . ",1,agi(sarkhpe,InCall,,,)\n";
 		}
 		if ($IPphone['dvrvmail'] != "None") {
