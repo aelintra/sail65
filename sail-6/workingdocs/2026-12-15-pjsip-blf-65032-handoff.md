@@ -39,6 +39,6 @@ sudo -u www-data /opt/sark/scripts/srkgenAst
 
 ## Follow-ups
 
-- Packagecloud **-32** not published yet (GitHub yes after session-end commit).
+- Packagecloud **-32** published (operator, 2026-12-15).
 - Residual missing-hint NOTICEs are data/phone-button hygiene — customer list in private ProxmoxDocs `2026-12-15-CHEMSPILL-blf-missing-targets.md` (also other findings).
 - `.73` left on **-31** after drill.
