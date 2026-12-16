@@ -92,14 +92,9 @@ public function genAsterisk() {
 }
 
 private function genCdr() {
-    $fh = fopen("/etc/asterisk/cdr_mysql.conf", 'w') or die('Could not open file!');
-// write the Master file
-//    include("generated_file_banner.php");        
-    $OUT = $this->genFileBanner();
-
-    fwrite($fh, $OUT. " \n" . "#include sark_cdr_mysql.conf  \n")
-    	or die('Could not write to file CDR');
-    fclose($fh);
+	// Asterisk 19+ dropped cdr_mysql; Dashboard/phone history use MySQL via
+	// cdr_adaptive_odbc. Ensure DSN + includes on every Commit.
+	$this->helper->request_syscmd ("/bin/sh /opt/sark/scripts/srkEnsureCdrOdbc.sh >/dev/null 2>&1");
 }
 
 /**

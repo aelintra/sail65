@@ -1,3 +1,13 @@
+sail (6.5.0-33) UNRELEASED; urgency=medium
+
+  - MySQL CDR for Asterisk 19/20: cdr_mysql was removed upstream; wire
+    unixodbc + odbc-mariadb, /etc/odbc.ini [sail-cdr], sark_res_odbc.conf
+    and sark_cdr_adaptive_odbc.conf (alias start=>calldate). Restores
+    Dashboard daily counts and phone CDR history. postinst/Commit run
+    srkEnsureCdrOdbc.sh; amaflags widened to varchar for adaptive writes.
+
+ -- KoKoSoft <admin@aelintra.com>  Wed, 16 Dec 2026 19:45:00 +0000
+
 sail (6.5.0-32) UNRELEASED; urgency=medium
 
   - PJSIP BLF: set subscribe_context=extensions on phone/WebRTC templates

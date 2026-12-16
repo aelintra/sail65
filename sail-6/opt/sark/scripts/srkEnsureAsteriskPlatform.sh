@@ -26,6 +26,8 @@ for f in \
 	sark_modules.conf \
 	sark_http.conf \
 	sark_rtp.conf \
+	sark_res_odbc.conf \
+	sark_cdr_adaptive_odbc.conf \
 	sark_pjsip_globals.conf \
 	sark_pjsip_anonymous.conf \
 	sark_pjsip_notify.conf \
@@ -42,6 +44,12 @@ do
 		chmod 664 "$AST/$f" 2>/dev/null || true
 	fi
 done
+
+# System ODBC DSN + Asterisk Adaptive ODBC includes (Ast 19+ MySQL CDR)
+if [ -x /opt/sark/scripts/srkEnsureCdrOdbc.sh ]; then
+	/opt/sark/scripts/srkEnsureCdrOdbc.sh || \
+		echo "srkEnsureAsteriskPlatform: srkEnsureCdrOdbc.sh failed" >&2
+fi
 
 # Ensure SAIL include/module/http/rtp wiring (stock samples from old backups
 # often overwrite these as plain files).

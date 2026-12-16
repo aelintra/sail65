@@ -612,6 +612,19 @@ unset _helper_up
 
 #add definitions to MySQL
 mysql -u root < /opt/sark/cache/cdr-mysql-setup.sql
+# Adaptive ODBC may write amaflags as a name string; widen classic int column.
+mysql -u root -e "ALTER TABLE asterisk.cdr MODIFY amaflags varchar(45) NOT NULL DEFAULT '';" >/dev/null 2>&1 || true
+
+# Asterisk 19+ MySQL CDR: system ODBC DSN + cdr_adaptive_odbc includes
+chmod 755 /opt/sark/scripts/srkEnsureCdrOdbc.sh 2>/dev/null || true
+if [ -x /opt/sark/scripts/srkEnsureCdrOdbc.sh ]; then
+    /opt/sark/scripts/srkEnsureCdrOdbc.sh || \
+        echo "Warning: srkEnsureCdrOdbc.sh failed" >&2
+fi
+if command -v asterisk >/dev/null 2>&1 && asterisk -rx 'core show version' >/dev/null 2>&1; then
+    asterisk -rx 'module reload res_odbc.so' >/dev/null 2>&1 || true
+    asterisk -rx 'module reload cdr_adaptive_odbc.so' >/dev/null 2>&1 || true
+fi
 
 #stop systemd.resolved - it interferes with dnsmasq
 systemctl stop systemd-resolved

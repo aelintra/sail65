@@ -60,6 +60,7 @@ Hypervisor: **`px1`** `192.168.1.244` (SSH `root@`). Default clone: tpl **100** 
 
 ## Latest handoff
 
+- [2026-12-16-cdr-adaptive-odbc-65033-handoff.md](./2026-12-16-cdr-adaptive-odbc-65033-handoff.md) — **-33** MySQL CDR via Adaptive ODBC (Ast 19+); Dashboard counts; lab `.73` gated.
 - [2026-12-15-session-end-blf-65032.md](./2026-12-15-session-end-blf-65032.md) — **-32** BLF fix on GitHub + **Packagecloud published**; **CHEMSPILL** live.
 - [2026-12-15-pjsip-blf-65032-handoff.md](./2026-12-15-pjsip-blf-65032-handoff.md) — PJSIP BLF detail; lab gate + **CHEMSPILL** apply.
 - [2026-12-15-session-end-handoff.md](./2026-12-15-session-end-handoff.md) — **-31** on GitHub + **Packagecloud published**; Domain **`.74`**; ARM **`.94`**.
@@ -91,7 +92,8 @@ Hypervisor: **`px1`** `192.168.1.244` (SSH `root@`). Default clone: tpl **100** 
 
 ## Open TODOs
 
-- **Customer roll (Packagecloud **-32** published 2026-12-15):** ATLAS, BEACON, CEDAR/DELTA. CHEMSPILL already on **-32**. Residual CHEMSPILL NOTICEs = missing BLF targets (private ProxmoxDocs list). Never enable BEACON trunks on Raspi65 lab.
+- **Build/publish **-33** (Adaptive ODBC CDR):** then roll CHEMSPILL (Dashboard zeros) + ATLAS / BEACON / CEDAR/DELTA. Residual CHEMSPILL BLF NOTICEs = missing targets (private ProxmoxDocs). Never enable BEACON trunks on Raspi65 lab.
+- **Customer roll (Packagecloud **-32** published 2026-12-15):** still needed where **-33** not yet applied.
 - **Old clones after the 2026-12-11 rewrite:** bzy54n, Kildare, px1 not checked — delete and re-clone; never push from a pre-rewrite clone.
 - **SIPp (sipplabs TODO):** rewrite `dnd-cfim` assert (CF-to-self → VM); add **SND**/**RCV** registered-trunk pack IDs.
 - **SND trunk From-URI UI (optional):** commented hint in **-31**; no dedicated fields yet.

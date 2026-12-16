@@ -13,13 +13,8 @@
 // +-----------------------------------------------------------------------+
 // | Author: CoCoSoft                                                           |
 // +-----------------------------------------------------------------------+
-// 
-
-    $fh = fopen("/etc/asterisk/cdr_mysql.conf", 'w') or die('Could not open file!');
-// write the Master file
-    include("generated_file_banner.php");        
-    fwrite($fh, $OUT. " \n" .
-    	"#include sark_cdr_mysql.conf  \n")
-    	or die('Could not write to file');
-    fclose($fh);
+//
+// Legacy stub: cdr_mysql was removed in Asterisk 19. Commit now runs
+// /opt/sark/scripts/srkEnsureCdrOdbc.sh (cdr_adaptive_odbc).
+//
 ?>

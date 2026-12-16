@@ -21,7 +21,7 @@ CREATE TABLE IF NOT EXISTS `cdr` (
 `duration` int(11) NOT NULL default '0', 
 `billsec` int(11) NOT NULL default '0', 
 `disposition` varchar(45) NOT NULL default '',  
-`amaflags` int(11) NOT NULL default '0', 
+`amaflags` varchar(45) NOT NULL default '', 
 `accountcode` varchar(20) NOT NULL default '', 
 `userfield` varchar(255) NOT NULL default '' 
 ); 
