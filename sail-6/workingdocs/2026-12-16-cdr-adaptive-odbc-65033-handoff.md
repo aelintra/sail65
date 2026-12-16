@@ -18,11 +18,18 @@ Dashboard (sarksplash) Inbound/Outbound/Internal stayed at zero. `cdrcount.php` 
 
 ## Lab gate (.73)
 
-- Installed ODBC packages; hot-applied ensure script + confs (pre-deb).
-- `isql sail-cdr` Connected; `odbc show` active connection; Adaptive ODBC registered.
-- `channel originate Local/s@default application Wait 2` → row(s) in `asterisk.cdr`; `cdrcount.php` non-zero.
+- Built on `arm-build-01` `.94`: `sail_6.5.0-33_all.deb` sha256 `ac4ef233…` (0 `workingdocs` in package).
+- Installed **-33** on `.73` (`--force-confnew`); ODBC connected; test originates write `asterisk.cdr`; `cdrcount.php` non-zero.
+- Source on GitHub `main` (`184f08e`). Deb artifact on builder `~/Git/sail65/sail_6.5.0-33_all.deb` (local builder commit not pushed — scp from `.94` for Packagecloud / Mac).
+
+## CHEMSPILL (live)
+
+- Hot-applied **-33** ODBC path (deps + `srkEnsureCdrOdbc.sh` + confs + module reload) while still on sail **6.5.0-32** package.
+- `isql` / `odbc show` Connected; Adaptive ODBC registered. MySQL still **0** until the next completed call (box quiet at apply time).
+- Full `apt install` of **-33** still recommended when Packagecloud/artifact available (ships platform copies + Commit hook).
 
 ## Next
 
-1. Build/publish **6.5.0-33**; roll CHEMSPILL (and others) — Dashboard should populate after new calls (historical MySQL stays empty unless backfilled from CSV).
-2. Optional: one-shot CSV→MySQL backfill if customer wants today’s pre-upgrade counts in MySQL.
+1. Operator: scp `sail_6.5.0-33_all.deb` from `.94` → Packagecloud (+ optional GitHub artifact).
+2. Confirm CHEMSPILL Dashboard after real traffic; then roll ATLAS / BEACON / CEDAR.
+3. Optional: CSV→MySQL backfill for today’s pre-fix counts.
