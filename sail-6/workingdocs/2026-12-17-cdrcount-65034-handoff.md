@@ -28,7 +28,7 @@ Single-file change to `opt/sark/php/sarksplash/cdrcount.php` (no MySQL schema ch
 - Built on `arm-build-01` **`.94`**: `sail_6.5.0-34_all.deb` (bundles unpublished **-33** ODBC CDR + this fix).
   - SHA-256: `238c7448c7d6fda524fe7784c7ae6130cac2f499a8b9733ad84ff1893f373584`
   - **0** `workingdocs` entries in `.deb`.
-  - Copied to Mac `~/GiT/sail65/build/sail_6.5.0-34_all.deb`. **Not yet published to Packagecloud.**
+  - Copied to Mac `~/GiT/sail65/build/sail_6.5.0-34_all.deb`. **Packagecloud published** (operator, 2026-12-17; supersedes unpublished **-33**).
 - Dry-run on lab **`.73`** (0 configured trunks): `{"outbound":0,"inbound":0,"internal":0}`.
 - **CHEMSPILL hot-apply:** installed `/opt/sark/php/sarksplash/cdrcount.php` (`root:root` `0644`, backup `/tmp/cdrcount.php.pre-20261217.bak`). Still on sail **6.5.0-32** package (with **-33** ODBC + **-34** `cdrcount.php` hot-applied).
   - Before: `{"outbound":194,"inbound":1757,"internal":96}`
@@ -37,5 +37,4 @@ Single-file change to `opt/sark/php/sarksplash/cdrcount.php` (no MySQL schema ch
 ## Next
 
 1. Optional lab gate: install `sail_6.5.0-34_all.deb` on `.73` (`-33` → `-34`) and update ProxmoxDocs.
-2. Publish `sail_6.5.0-34_all.deb` from Mac `build/` to Packagecloud (supersedes unpublished **-33**).
-3. Roll **-34** to CHEMSPILL (full package so Commit/platform hooks are packaged), ATLAS, BEACON, CEDAR/DELTA.
+2. Roll **-34** (Packagecloud live) to CHEMSPILL (full package so Commit/platform hooks are packaged), ATLAS, BEACON, CEDAR/DELTA.

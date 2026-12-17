@@ -60,7 +60,7 @@ Hypervisor: **`px1`** `192.168.1.244` (SSH `root@`). Default clone: tpl **100** 
 
 ## Latest handoff
 
-- [2026-12-17-cdrcount-65034-handoff.md](./2026-12-17-cdrcount-65034-handoff.md) — **-34** Dashboard `cdrcount.php` trunk-based direction + per-channel deduplication; built on `.94` (copied to Mac `build/`); hot-applied & confirmed on CHEMSPILL.
+- [2026-12-17-cdrcount-65034-handoff.md](./2026-12-17-cdrcount-65034-handoff.md) — **-34** Dashboard `cdrcount.php` trunk-based direction + per-channel deduplication; on GitHub + **Packagecloud published** (supersedes unpublished **-33**); hot-applied & confirmed on CHEMSPILL.
 - [2026-12-17-session-end-cdr-65033.md](./2026-12-17-session-end-cdr-65033.md) — **-33** session end; CHEMSPILL DB populating + Dashboard showing counts; inbound count check queued next.
 - [2026-12-16-cdr-adaptive-odbc-65033-handoff.md](./2026-12-16-cdr-adaptive-odbc-65033-handoff.md) — **-33** MySQL CDR via Adaptive ODBC (Ast 19+); Dashboard counts; lab `.73` gated.
 - [2026-12-15-session-end-blf-65032.md](./2026-12-15-session-end-blf-65032.md) — **-32** BLF fix on GitHub + **Packagecloud published**; **CHEMSPILL** live.
@@ -94,8 +94,7 @@ Hypervisor: **`px1`** `192.168.1.244` (SSH `root@`). Default clone: tpl **100** 
 
 ## Open TODOs
 
-- **Publish **-34** (Adaptive ODBC CDR + Dashboard CDR counts; supersedes unpublished **-33**):** built on `.94` and copied to Mac `build/sail_6.5.0-34_all.deb` (sha256 `238c7448…`, 0 `workingdocs`). Optional upgrade smoke on `.73` (currently `-33`); CHEMSPILL has `-33` ODBC + `-34` `cdrcount.php` hot-applied (still package `-32`). Operator to upload **-34** to Packagecloud, then roll full pkg to CHEMSPILL, ATLAS, BEACON, CEDAR/DELTA. Residual CHEMSPILL BLF NOTICEs = missing targets (private ProxmoxDocs). Never enable BEACON trunks on Raspi65 lab.
-- **Customer roll (Packagecloud **-32** published 2026-12-15):** still needed where **-34** not yet applied.
+- **Customer roll (Packagecloud **-34** published 2026-12-17; supersedes unpublished **-33**):** sha256 `238c7448…` (0 `workingdocs`). Optional upgrade smoke on `.73` (currently `-33`); CHEMSPILL has `-33` ODBC + `-34` `cdrcount.php` hot-applied (still package `-32`). Roll full **-34** package to CHEMSPILL, ATLAS, BEACON, CEDAR/DELTA. Residual CHEMSPILL BLF NOTICEs = missing targets (private ProxmoxDocs). Never enable BEACON trunks on Raspi65 lab.
 - **Old clones after the 2026-12-11 rewrite:** bzy54n, Kildare, px1 not checked — delete and re-clone; never push from a pre-rewrite clone.
 - **SIPp (sipplabs TODO):** rewrite `dnd-cfim` assert (CF-to-self → VM); add **SND**/**RCV** registered-trunk pack IDs.
 - **SND trunk From-URI UI (optional):** commented hint in **-31**; no dedicated fields yet.
