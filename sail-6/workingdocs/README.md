@@ -36,7 +36,7 @@ Hypervisor: **`px1`** `192.168.1.244` (SSH `root@`). Default clone: tpl **100** 
 | Role | Host | Access |
 |------|------|--------|
 | **sail65 SIPp DUT** | `192.168.1.70` (`sail65-app-01`, VMID **300** on px1) | SSH `tech@192.168.1.70`. **Passwordless sudo**. sail **6.5.0-31** + sailhpe **6.5.0-2**. **Keep for SIPp** — do not roll for virgin installs. Snap `pre-sail-650-31`. Vault: `ProxmoxDocs/lab/docs/vms/sail65/sail65-app-01.md`. Harness: private `sipplabs` `targets/sail65/` (see [pointer](./2026-12-12-sipplab-sail65-harness-pointer.md)). |
-| **sail65 install mule** | `192.168.1.73` (`sail65-install-01`, VMID **303** on px1) | SSH `tech@192.168.1.73`. **Passwordless sudo**. sail **6.5.0-31** + sailhpe **6.5.0-2** (virgin soak). Baseline `baseline-ubuntu-2404-2026-12-12` for reset. Vault: `ProxmoxDocs/lab/docs/vms/sail65/sail65-install-01.md`. |
+| **sail65 install mule** | `192.168.1.73` (`sail65-install-01`, VMID **303** on px1) | SSH `tech@192.168.1.73`. **Passwordless sudo**. sail **6.5.0-33** + sailhpe **6.5.0-2** (Adaptive ODBC CDR gate). Baseline `baseline-ubuntu-2404-2026-12-12` for reset. Vault: `ProxmoxDocs/lab/docs/vms/sail65/sail65-install-01.md`. |
 | **sipplab Domain (phones)** | `192.168.1.74` (`sippuac`, VMID **304** on px1) | SSH `tech@`. SIPp Domain for sail65 — was Parallels `.139`. Vault/handoff in private `sipplabs`. |
 | **sipplab Peer (trunk UAS)** | `192.168.1.72` (`sippuas`, VMID **302** on px1) | SSH `tech@`. SIPp Peer for sail65 tests — vault `ProxmoxDocs/lab/docs/vms/sipplab/sippuas.md`. |
 | **sail66 lab mule** | `192.168.1.71` (`sail66-app-01`, VMID **301** on px1) | SSH `tech@`. sail floor **6.5.0-27** + `/opt/sail66api` `:44300` + SPA `/sark66/`. Parallel track — see `~/GiT/sail66-master/workingdocs/AGENT_HANDOFF.md`. Vault: `ProxmoxDocs/lab/docs/vms/sail66/sail66-app-01.md`. |
@@ -60,6 +60,7 @@ Hypervisor: **`px1`** `192.168.1.244` (SSH `root@`). Default clone: tpl **100** 
 
 ## Latest handoff
 
+- [2026-12-17-session-end-cdr-65033.md](./2026-12-17-session-end-cdr-65033.md) — **-33** session end; CHEMSPILL DB populating + Dashboard showing counts; inbound count check queued next.
 - [2026-12-16-cdr-adaptive-odbc-65033-handoff.md](./2026-12-16-cdr-adaptive-odbc-65033-handoff.md) — **-33** MySQL CDR via Adaptive ODBC (Ast 19+); Dashboard counts; lab `.73` gated.
 - [2026-12-15-session-end-blf-65032.md](./2026-12-15-session-end-blf-65032.md) — **-32** BLF fix on GitHub + **Packagecloud published**; **CHEMSPILL** live.
 - [2026-12-15-pjsip-blf-65032-handoff.md](./2026-12-15-pjsip-blf-65032-handoff.md) — PJSIP BLF detail; lab gate + **CHEMSPILL** apply.
@@ -92,7 +93,8 @@ Hypervisor: **`px1`** `192.168.1.244` (SSH `root@`). Default clone: tpl **100** 
 
 ## Open TODOs
 
-- **Build/publish **-33** (Adaptive ODBC CDR):** then roll CHEMSPILL (Dashboard zeros) + ATLAS / BEACON / CEDAR/DELTA. Residual CHEMSPILL BLF NOTICEs = missing targets (private ProxmoxDocs). Never enable BEACON trunks on Raspi65 lab.
+- **Dashboard inbound count (next session):** CHEMSPILL `asterisk.cdr` is populating and Dashboard shows counts, but inbound count appears inaccurate — audit `sarksplash/cdrcount.php` queries/heuristic against live rows before/alongside shipping **-33** to the rest of the fleet.
+- **Publish **-33** (Adaptive ODBC CDR):** built on `.94` (`sail_6.5.0-33_all.deb`, sha256 `ac4ef233…`), installed on `.73`, hot-applied on CHEMSPILL (still package `-32`). Operator to scp to Mac / Packagecloud, then roll ATLAS / BEACON / CEDAR/DELTA (and full pkg on CHEMSPILL). Residual CHEMSPILL BLF NOTICEs = missing targets (private ProxmoxDocs). Never enable BEACON trunks on Raspi65 lab.
 - **Customer roll (Packagecloud **-32** published 2026-12-15):** still needed where **-33** not yet applied.
 - **Old clones after the 2026-12-11 rewrite:** bzy54n, Kildare, px1 not checked — delete and re-clone; never push from a pre-rewrite clone.
 - **SIPp (sipplabs TODO):** rewrite `dnd-cfim` assert (CF-to-self → VM); add **SND**/**RCV** registered-trunk pack IDs.

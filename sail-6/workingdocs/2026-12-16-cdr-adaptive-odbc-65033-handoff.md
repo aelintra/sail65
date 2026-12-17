@@ -25,11 +25,13 @@ Dashboard (sarksplash) Inbound/Outbound/Internal stayed at zero. `cdrcount.php` 
 ## CHEMSPILL (live)
 
 - Hot-applied **-33** ODBC path (deps + `srkEnsureCdrOdbc.sh` + confs + module reload) while still on sail **6.5.0-32** package.
-- `isql` / `odbc show` Connected; Adaptive ODBC registered. MySQL still **0** until the next completed call (box quiet at apply time).
+- `isql` / `odbc show` Connected; Adaptive ODBC registered. MySQL started at **0** (box quiet at apply time).
+- **2026-12-17 update:** operator confirmed `asterisk.cdr` is now being populated and Dashboard is displaying counts. However, **inbound count looks incorrect** — deferred to next session (compare live `asterisk.cdr` rows against `cdrcount.php` `length(src) > 5` / `length(dst) > 5` heuristic).
 - Full `apt install` of **-33** still recommended when Packagecloud/artifact available (ships platform copies + Commit hook).
 
 ## Next
 
-1. Operator: scp `sail_6.5.0-33_all.deb` from `.94` → Packagecloud (+ optional GitHub artifact).
-2. Confirm CHEMSPILL Dashboard after real traffic; then roll ATLAS / BEACON / CEDAR.
-3. Optional: CSV→MySQL backfill for today’s pre-fix counts.
+1. Next session: inspect CHEMSPILL `asterisk.cdr` vs `sarksplash/cdrcount.php` to verify/fix inbound count discrepancy.
+2. Operator: scp `sail_6.5.0-33_all.deb` from `.94` → Packagecloud (+ optional GitHub artifact).
+3. Roll ATLAS / BEACON / CEDAR after publish (and any inbound-count fix).
+4. Optional: CSV→MySQL backfill for pre-fix counts; also minor `cdr-mysql-setup.sql` polish (`CREATE USER IF NOT EXISTS` to silence harmless `ERROR 1396` on upgrade).
