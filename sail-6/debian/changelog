@@ -1,3 +1,18 @@
+sail (6.5.0-34) UNRELEASED; urgency=medium
+
+  - Dashboard CDR counts (sarksplash/cdrcount.php): replace src/dst length
+    heuristic and raw COUNT(*) with trunk-channel classification (loaded from
+    lineio/carrier, excluding DiD/CLID/Class) and per-channel deduplication.
+    Fixes Asterisk 12+ parallel ring-group fan-out inflating inbound counts,
+    outbound CLI rewriting double-counting outbound as inbound, inbound DDIs
+    in mainmenu counting as outbound, and 5-digit numbers being dropped.
+    Inbound = DISTINCT channel on trunk; Outbound = DISTINCT dstchannel on
+    trunk (all billable outbound trunk legs, incl. forwards); Internal =
+    DISTINCT non-trunk, non-Local channel with non-empty dstchannel. Also
+    use calldate >= CURDATE() and handle zero trunks / MySQL errors cleanly.
+
+ -- KoKoSoft <admin@aelintra.com>  Thu, 17 Dec 2026 13:50:00 +0000
+
 sail (6.5.0-33) UNRELEASED; urgency=medium
 
   - MySQL CDR for Asterisk 19/20: cdr_mysql was removed upstream; wire
